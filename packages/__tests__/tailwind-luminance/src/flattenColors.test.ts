@@ -54,9 +54,14 @@ describe('#01 => flattenColors', () => {
   test('#15 => ignores boolean values', () =>
     expect(flattenColors({ flag: true })).toEqual({}));
 
-  test('#16 => writes into a provided result object', () => {
+  describe('#16 => writes into a provided result object', () => {
     const result = { existing: '#000' };
-    flattenColors({ red: '#f00' }, '', result);
-    expect(result).toEqual({ existing: '#000', red: '#f00' });
+
+    test('#01 => writes the new entry', () => {
+      flattenColors({ red: '#f00' }, '', result);
+    });
+
+    test('#02 => keeps existing entries', () =>
+      expect(result).toEqual({ existing: '#000', red: '#f00' }));
   });
 });

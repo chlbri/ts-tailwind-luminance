@@ -13,15 +13,15 @@ const cssPath = resolve(srcDir, 'styles.css');
 const viteConfigPath = resolve(srcDir, '../vite.config.ts');
 
 describe('#01 => rendered swatches', () => {
-  test('#01 => renders all swatches', () => {
+  beforeEach(() => {
     render(<Swatches />);
-    expect(screen.getAllByRole('listitem')).toHaveLength(5);
   });
 
-  test('#02 => keeps the 150-lum class', () => {
-    render(<Swatches />);
-    expect(screen.getByTestId('swatch-150')).toHaveClass('bg-brand/150-lum');
-  });
+  test('#01 => renders all swatches', () =>
+    expect(screen.getAllByRole('listitem')).toHaveLength(5));
+
+  test('#02 => keeps the 150-lum class', () =>
+    expect(screen.getByTestId('swatch-150')).toHaveClass('bg-brand/150-lum'));
 });
 
 describe('#02 => hsl color space option', () => {
@@ -58,18 +58,18 @@ describe('#02 => hsl color space option', () => {
 });
 
 describe('#03 => vite config wiring', () => {
-  test('#01 => wires the Tailwind plugin', async () => {
-    const config = await readFile(viteConfigPath, 'utf8');
-    expect(config).toContain('tailwindcss()');
+  let config = '';
+
+  beforeAll(async () => {
+    config = await readFile(viteConfigPath, 'utf8');
   });
 
-  test('#02 => wires TanStack Start', async () => {
-    const config = await readFile(viteConfigPath, 'utf8');
-    expect(config).toContain('tanstackStart(');
-  });
+  test('#01 => wires the Tailwind plugin', () =>
+    expect(config).toContain('tailwindcss()'));
 
-  test('#03 => wires the React plugin', async () => {
-    const config = await readFile(viteConfigPath, 'utf8');
-    expect(config).toContain('viteReact()');
-  });
+  test('#02 => wires TanStack Start', () =>
+    expect(config).toContain('tanstackStart('));
+
+  test('#03 => wires the React plugin', () =>
+    expect(config).toContain('viteReact()'));
 });
