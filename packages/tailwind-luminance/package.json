@@ -1,7 +1,7 @@
 {
   "name": "@bemedev/tailwind-luminance",
   "version": "0.0.1",
-  "description": "The package name need to be changed",
+  "description": "A tailwind plugin. Use \"|\" to set the luminance of the current color. From 0 (totally black) to 200, totally white, where 100 is the current color. Also options to have a range of 0 - 100 where 50 is the current color.",
   "keywords": [
     "//TODO:",
     "CHNAGE ALL"
