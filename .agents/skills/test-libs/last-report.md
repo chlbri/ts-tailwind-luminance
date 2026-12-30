@@ -8,9 +8,9 @@ Results directory: `/tmp/test-libs-mAfBlj`
 
 This file is deleted and rewritten on every `test-libs` run.
 
-| Library | npm | yarn | pnpm | bun | Warnings | Verdict |
-| --- | --- | --- | --- | --- | --- | --- |
-| @bemedev/tailwind-luminance | PASS | PASS | PASS | PASS | — | PASS |
+| Library                     | npm  | yarn | pnpm | bun  | Warnings | Verdict |
+| --------------------------- | ---- | ---- | ---- | ---- | -------- | ------- |
+| @bemedev/tailwind-luminance | PASS | PASS | PASS | PASS | —        | PASS    |
 
 ## Warnings
 
@@ -19,4 +19,3 @@ None.
 ## Failures
 
 None.
-
