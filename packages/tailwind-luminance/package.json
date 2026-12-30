@@ -1,10 +1,16 @@
 {
   "name": "@bemedev/tailwind-luminance",
   "version": "0.0.1",
-  "description": "A tailwind plugin. Use \"|\" to set the luminance of the current color. From 0 (totally black) to 200, totally white, where 100 is the current color. Also options to have a range of 0 - 100 where 50 is the current color.",
+  "description": "A Tailwind CSS v4 plugin that adjusts the luminance of any color with a `-lum` modifier, e.g. `bg-red-500/150-lum`. The default 0-200 scale treats 0 as black, 100 as the current color and 200 as white; an optional 0-100 scale treats 50 as the current color.",
   "keywords": [
-    "//TODO:",
-    "CHNAGE ALL"
+    "tailwindcss",
+    "tailwind",
+    "plugin",
+    "luminance",
+    "color",
+    "lightness",
+    "darken",
+    "lighten"
   ],
   "author": {
     "name": "chlbri",
@@ -27,7 +33,7 @@
   ],
   "repository": {
     "type": "git",
-    "url": "//TODO: the new repository"
+    "url": "https://github.com/chlbri/ts-tailwind-luminance.git"
   },
   "files": [
     "lib",
@@ -48,10 +54,14 @@
     "test:only": "vp run test",
     "test:watch": "vp test"
   },
+  "peerDependencies": {
+    "tailwindcss": "^4.0.0"
+  },
   "devDependencies": {
     "@bemedev/dev-utils": "catalog:",
     "@size-limit/file": "catalog:",
     "size-limit": "catalog:",
+    "tailwindcss": "catalog:",
     "typescript": "catalog:",
     "vite-plus": "catalog:"
   },

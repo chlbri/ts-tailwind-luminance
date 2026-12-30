@@ -1,5 +1,5 @@
 {
-  "name": "project1",
+  "name": "tailwind-luminance",
   "version": "0.0.1",
   "type": "module",
   "scripts": {
@@ -14,6 +14,7 @@
   "devDependencies": {
     "@bemedev/dev-utils": "catalog:",
     "@bemedev/tailwind-luminance": "workspace:^",
+    "tailwindcss": "catalog:",
     "typescript": "catalog:",
     "vite-plus": "catalog:"
   }
