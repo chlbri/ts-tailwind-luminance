@@ -1,15 +1,12 @@
 # @bemedev/tailwind-luminance
 
-A Tailwind CSS v4 plugin to adjust the luminance of any color with the primary
+A Tailwind CSS v4 plugin to adjust the luminance of any color with the
 `bg-red-500---45/50` syntax, where `45` is the luminance and `/50` is an optional
 opacity.
 
 Set a color's luminance from `0` (totally black) to `200` (totally white), where
 `100` is the original color. An optional `0-100` scale is also available where `50`
 is the original color.
-
-The legacy `bg-red-500/45-lum` syntax remains supported for backward compatibility,
-but cannot be combined with an opacity modifier.
 
 <br/>
 
@@ -209,7 +206,6 @@ error during the build. Omitted options use their defaults.
 - Exact theme colors win over luminance parsing. A theme color literally named
   `special---45` resolves as a normal theme color.
 - `.5` means `0.5`; on `range: 100` it becomes an internal luminance of `1`.
-- Legacy `/45-lum` cannot combine with `/opacity`.
 - Opacity uses `oklab`; luminance uses the configured `space`.
 
 <br/>
@@ -226,7 +222,6 @@ cases:
 | `normalizeLuminance`       | function | Converts a scale value to the internal `0-200` luminance scale.          |
 | `normalizeRange`           | function | Normalizes the configured range option.                                  |
 | `normalizeSpace`           | function | Normalizes the configured color interpolation space option.              |
-| `parseLuminanceModifier`   | function | Extracts a luminance value from a legacy `-lum` modifier.                |
 | `parseLuminanceSuffix`     | function | Parses a `<color>---<luminance>` value suffix.                           |
 | `normalizeOpacityModifier` | function | Normalizes an opacity modifier into a CSS percentage.                    |
 | `applyOpacity`             | function | Applies an opacity percentage to a color with an `oklab` `color-mix()`.  |
@@ -267,28 +262,6 @@ color-mix(in oklab, color-mix(in oklab, #123456 50%, white) 50%, transparent)
 
 On the optional `0-100` scale, values are multiplied by two before applying the table
 above.
-
-### Legacy and migration
-
-The legacy `/<luminance>-lum` modifier is still supported:
-
-```html
-<div class="bg-red-500---45">primary syntax</div>
-<div class="bg-red-500---45/50">primary syntax with opacity</div>
-
-<div class="bg-red-500/45-lum">legacy, no opacity</div>
-```
-
-| Legacy class         | `---` equivalent   |
-| -------------------- | ------------------ |
-| `bg-red-500/45-lum`  | `bg-red-500---45`  |
-| `bg-red-500/150-lum` | `bg-red-500---150` |
-| `bg-red-500/0-lum`   | `bg-red-500---0`   |
-| `bg-red-500/200-lum` | `bg-red-500---200` |
-| `bg-red-500/.5-lum`  | `bg-red-500---.5`  |
-
-To add opacity with the legacy luminance, migrate to the primary syntax:
-`bg-red-500---45/50`.
 
 <br/>
 

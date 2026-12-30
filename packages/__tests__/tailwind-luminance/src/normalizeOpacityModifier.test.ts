@@ -68,9 +68,6 @@ describe('#03 => normalizeOpacityModifier with invalid values', () => {
   test('#08 => returns null for double leading hyphens', () =>
     expect(normalizeOpacityModifier('--50')).toBeNull());
 
-  test('#09 => returns null for a legacy luminance modifier', () =>
-    expect(normalizeOpacityModifier('50-lum')).toBeNull());
-
-  test('#10 => returns null when the number overflows', () =>
+  test('#09 => returns null when the number overflows', () =>
     expect(normalizeOpacityModifier('9'.repeat(400))).toBeNull());
 });

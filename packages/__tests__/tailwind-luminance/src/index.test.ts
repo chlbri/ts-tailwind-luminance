@@ -9,12 +9,13 @@ describe('#01 => default 0-200 scale', () => {
 
   beforeAll(async () => {
     output = await buildCandidates([
-      'bg-brand/0-lum',
-      'bg-brand/50-lum',
-      'bg-brand/100-lum',
-      'bg-brand/150-lum',
-      'bg-brand/200-lum',
-      'bg-brand/25.5-lum',
+      'bg-brand---0',
+      'bg-brand---50',
+      'bg-brand---100',
+      'bg-brand---150',
+      'bg-brand---200',
+      'bg-brand---25.5',
+      'bg-brand---.5',
     ]);
   });
 
@@ -22,27 +23,32 @@ describe('#01 => default 0-200 scale', () => {
     getDeclaration(output, candidate, 'background-color');
 
   test('#01 => renders black at 0', () =>
-    expect(background('bg-brand/0-lum')).toBe('black'));
+    expect(background('bg-brand---0')).toBe('black'));
 
   test('#02 => mixes black at 50', () =>
-    expect(background('bg-brand/50-lum')).toBe(
+    expect(background('bg-brand---50')).toBe(
       'color-mix(in oklab, #123456 50%, black)',
     ));
 
   test('#03 => keeps the base color at 100', () =>
-    expect(background('bg-brand/100-lum')).toBe('#123456'));
+    expect(background('bg-brand---100')).toBe('#123456'));
 
   test('#04 => mixes white at 150', () =>
-    expect(background('bg-brand/150-lum')).toBe(
+    expect(background('bg-brand---150')).toBe(
       'color-mix(in oklab, #123456 50%, white)',
     ));
 
   test('#05 => renders white at 200', () =>
-    expect(background('bg-brand/200-lum')).toBe('white'));
+    expect(background('bg-brand---200')).toBe('white'));
 
   test('#06 => supports decimal values', () =>
-    expect(background('bg-brand/25.5-lum')).toBe(
+    expect(background('bg-brand---25.5')).toBe(
       'color-mix(in oklab, #123456 25.5%, black)',
+    ));
+
+  test('#07 => supports leading-dot decimals', () =>
+    expect(background('bg-brand---.5')).toBe(
+      'color-mix(in oklab, #123456 0.5%, black)',
     ));
 });
 
@@ -52,11 +58,12 @@ describe('#02 => 0-100 scale option', () => {
   beforeAll(async () => {
     output = await buildCandidates(
       [
-        'bg-brand/0-lum',
-        'bg-brand/25-lum',
-        'bg-brand/50-lum',
-        'bg-brand/75-lum',
-        'bg-brand/100-lum',
+        'bg-brand---0',
+        'bg-brand---25',
+        'bg-brand---50',
+        'bg-brand---75',
+        'bg-brand---100',
+        'bg-brand---101',
       ],
       baseCss({ range: 100 }),
     );
@@ -66,23 +73,26 @@ describe('#02 => 0-100 scale option', () => {
     getDeclaration(output, candidate, 'background-color');
 
   test('#01 => renders black at 0', () =>
-    expect(background('bg-brand/0-lum')).toBe('black'));
+    expect(background('bg-brand---0')).toBe('black'));
 
   test('#02 => mixes black at 25', () =>
-    expect(background('bg-brand/25-lum')).toBe(
+    expect(background('bg-brand---25')).toBe(
       'color-mix(in oklab, #123456 50%, black)',
     ));
 
   test('#03 => keeps the base color at 50', () =>
-    expect(background('bg-brand/50-lum')).toBe('#123456'));
+    expect(background('bg-brand---50')).toBe('#123456'));
 
   test('#04 => mixes white at 75', () =>
-    expect(background('bg-brand/75-lum')).toBe(
+    expect(background('bg-brand---75')).toBe(
       'color-mix(in oklab, #123456 50%, white)',
     ));
 
   test('#05 => renders white at 100', () =>
-    expect(background('bg-brand/100-lum')).toBe('white'));
+    expect(background('bg-brand---100')).toBe('white'));
+
+  test('#06 => ignores values above 100', () =>
+    expect(background('bg-brand---101')).toBeUndefined());
 });
 
 describe('#03 => arbitrary colors', () => {
@@ -90,9 +100,10 @@ describe('#03 => arbitrary colors', () => {
 
   beforeAll(async () => {
     output = await buildCandidates([
-      'bg-[#ff0000]/150-lum',
-      'bg-[var(--brand)]/50-lum',
-      'bg-[rgb(255_0_0)]/25-lum',
+      'bg-[#ff0000---150]/50',
+      'bg-[var(--brand)---50]/25',
+      'bg-[rgb(255_0_0)---25]/50',
+      'bg-[--brand---45]/50',
     ]);
   });
 
@@ -100,18 +111,23 @@ describe('#03 => arbitrary colors', () => {
     getDeclaration(output, candidate, 'background-color');
 
   test('#01 => supports hex colors', () =>
-    expect(background('bg-[#ff0000]/150-lum')).toBe(
-      'color-mix(in oklab, #ff0000 50%, white)',
+    expect(background('bg-[#ff0000---150]/50')).toBe(
+      'color-mix(in oklab, color-mix(in oklab, #ff0000 50%, white) 50%, transparent)',
     ));
 
   test('#02 => supports CSS variables', () =>
-    expect(background('bg-[var(--brand)]/50-lum')).toBe(
-      'color-mix(in oklab, var(--brand) 50%, black)',
+    expect(background('bg-[var(--brand)---50]/25')).toBe(
+      'color-mix(in oklab, color-mix(in oklab, var(--brand) 50%, black) 25%, transparent)',
     ));
 
   test('#03 => supports rgb colors', () =>
-    expect(background('bg-[rgb(255_0_0)]/25-lum')).toBe(
-      'color-mix(in oklab, rgb(255 0 0) 25%, black)',
+    expect(background('bg-[rgb(255_0_0)---25]/50')).toBe(
+      'color-mix(in oklab, color-mix(in oklab, rgb(255 0 0) 25%, black) 50%, transparent)',
+    ));
+
+  test('#04 => ignores raw custom property bases', () =>
+    expect(background('bg-[--brand---45]/50')).toBe(
+      'color-mix(in oklab, --brand---45 50%, transparent)',
     ));
 });
 
@@ -120,57 +136,55 @@ describe('#04 => color utility properties', () => {
 
   beforeAll(async () => {
     output = await buildCandidates([
-      'bg-brand/150-lum',
-      'text-brand/150-lum',
-      'border-brand/150-lum',
-      'outline-brand/150-lum',
-      'fill-brand/150-lum',
-      'stroke-brand/150-lum',
-      'caret-brand/150-lum',
-      'accent-brand/150-lum',
-      'decoration-brand/150-lum',
+      'bg-brand---150',
+      'text-brand---150',
+      'border-brand---150',
+      'outline-brand---150',
+      'fill-brand---150',
+      'stroke-brand---150',
+      'caret-brand---150',
+      'accent-brand---150',
+      'decoration-brand---150',
     ]);
   });
 
   const value = 'color-mix(in oklab, #123456 50%, white)';
 
   test('#01 => supports bg', () =>
-    expect(getDeclaration(output, 'bg-brand/150-lum', 'background-color')).toBe(
+    expect(getDeclaration(output, 'bg-brand---150', 'background-color')).toBe(
       value,
     ));
 
   test('#02 => supports text', () =>
-    expect(getDeclaration(output, 'text-brand/150-lum', 'color')).toBe(value));
+    expect(getDeclaration(output, 'text-brand---150', 'color')).toBe(value));
 
   test('#03 => supports border', () =>
-    expect(getDeclaration(output, 'border-brand/150-lum', 'border-color')).toBe(
+    expect(getDeclaration(output, 'border-brand---150', 'border-color')).toBe(
       value,
     ));
 
   test('#04 => supports outline', () =>
-    expect(getDeclaration(output, 'outline-brand/150-lum', 'outline-color')).toBe(
+    expect(getDeclaration(output, 'outline-brand---150', 'outline-color')).toBe(
       value,
     ));
 
   test('#05 => supports fill', () =>
-    expect(getDeclaration(output, 'fill-brand/150-lum', 'fill')).toBe(value));
+    expect(getDeclaration(output, 'fill-brand---150', 'fill')).toBe(value));
 
   test('#06 => supports stroke', () =>
-    expect(getDeclaration(output, 'stroke-brand/150-lum', 'stroke')).toBe(value));
+    expect(getDeclaration(output, 'stroke-brand---150', 'stroke')).toBe(value));
 
   test('#07 => supports caret', () =>
-    expect(getDeclaration(output, 'caret-brand/150-lum', 'caret-color')).toBe(
-      value,
-    ));
+    expect(getDeclaration(output, 'caret-brand---150', 'caret-color')).toBe(value));
 
   test('#08 => supports accent', () =>
-    expect(getDeclaration(output, 'accent-brand/150-lum', 'accent-color')).toBe(
+    expect(getDeclaration(output, 'accent-brand---150', 'accent-color')).toBe(
       value,
     ));
 
   test('#09 => supports decoration', () =>
     expect(
-      getDeclaration(output, 'decoration-brand/150-lum', 'text-decoration-color'),
+      getDeclaration(output, 'decoration-brand---150', 'text-decoration-color'),
     ).toBe(value));
 });
 
@@ -181,33 +195,33 @@ describe('#05 => color space option', () => {
 
   beforeAll(async () => {
     srgbOutput = await buildCandidates(
-      ['bg-brand/50-lum'],
+      ['bg-brand---50'],
       baseCss({ space: 'srgb' }),
     );
     oklchOutput = await buildCandidates(
-      ['bg-brand/50-lum'],
+      ['bg-brand---50'],
       baseCss({ space: 'oklch' }),
     );
     combinedOutput = await buildCandidates(
-      ['bg-brand/25-lum'],
+      ['bg-brand---25'],
       baseCss({ range: 100, space: 'srgb' }),
     );
   });
 
   test('#01 => supports srgb', () =>
-    expect(getDeclaration(srgbOutput, 'bg-brand/50-lum', 'background-color')).toBe(
+    expect(getDeclaration(srgbOutput, 'bg-brand---50', 'background-color')).toBe(
       'color-mix(in srgb, #123456 50%, black)',
     ));
 
   test('#02 => supports oklch', () =>
-    expect(getDeclaration(oklchOutput, 'bg-brand/50-lum', 'background-color')).toBe(
+    expect(getDeclaration(oklchOutput, 'bg-brand---50', 'background-color')).toBe(
       'color-mix(in oklch, #123456 50%, black)',
     ));
 
   test('#03 => supports range and space together', () =>
-    expect(
-      getDeclaration(combinedOutput, 'bg-brand/25-lum', 'background-color'),
-    ).toBe('color-mix(in srgb, #123456 50%, black)'));
+    expect(getDeclaration(combinedOutput, 'bg-brand---25', 'background-color')).toBe(
+      'color-mix(in srgb, #123456 50%, black)',
+    ));
 });
 
 describe('#06 => normal utilities are unaffected', () => {
@@ -235,23 +249,18 @@ describe('#06 => normal utilities are unaffected', () => {
 
 describe('#07 => invalid luminance values', () => {
   let above200 = '';
-  let above100 = '';
   let malformed = '';
 
   beforeAll(async () => {
-    above200 = await buildCandidates(['bg-brand/201-lum']);
-    above100 = await buildCandidates(['bg-brand/101-lum'], baseCss({ range: 100 }));
-    malformed = await buildCandidates(['bg-brand/25.5.5-lum']);
+    above200 = await buildCandidates(['bg-brand---201']);
+    malformed = await buildCandidates(['bg-brand---25.5.5']);
   });
 
   test('#01 => ignores values above 200', () =>
-    expect(above200).not.toContain('bg-brand\\/201-lum'));
+    expect(above200).not.toContain('bg-brand---201'));
 
-  test('#02 => ignores values above 100 on the 100 scale', () =>
-    expect(above100).not.toContain('bg-brand\\/101-lum'));
-
-  test('#03 => ignores malformed values', () =>
-    expect(malformed).not.toContain('bg-brand\\/25.5.5-lum'));
+  test('#02 => ignores malformed values', () =>
+    expect(malformed).not.toContain('bg-brand---25.5.5'));
 });
 
 describe('#08 => Tailwind scanner', () => {
@@ -259,19 +268,19 @@ describe('#08 => Tailwind scanner', () => {
   let output50 = '';
 
   beforeAll(async () => {
-    const css150 = `${baseCss()}\n@source inline("bg-brand/150-lum");`;
-    const css50 = `${baseCss()}\n@source inline("bg-brand/50-lum");`;
+    const css150 = `${baseCss()}\n@source inline("bg-brand---150");`;
+    const css50 = `${baseCss()}\n@source inline("bg-brand---50");`;
     output150 = await buildCandidates([], css150);
     output50 = await buildCandidates([], css50);
   });
 
-  test('#01 => finds 150-lum', () =>
-    expect(getDeclaration(output150, 'bg-brand/150-lum', 'background-color')).toBe(
+  test('#01 => finds 150', () =>
+    expect(getDeclaration(output150, 'bg-brand---150', 'background-color')).toBe(
       'color-mix(in oklab, #123456 50%, white)',
     ));
 
-  test('#02 => finds 50-lum', () =>
-    expect(getDeclaration(output50, 'bg-brand/50-lum', 'background-color')).toBe(
+  test('#02 => finds 50', () =>
+    expect(getDeclaration(output50, 'bg-brand---50', 'background-color')).toBe(
       'color-mix(in oklab, #123456 50%, black)',
     ));
 });
@@ -279,13 +288,13 @@ describe('#08 => Tailwind scanner', () => {
 describe('#09 => option validation', () => {
   test('#01 => rejects an invalid range', async () => {
     await expect(
-      buildCandidates(['bg-brand/50-lum'], baseCss({ range: 150 })),
+      buildCandidates(['bg-brand---50'], baseCss({ range: 150 })),
     ).rejects.toThrow('Expected 100 or 200');
   });
 
   test('#02 => rejects an invalid color space', async () => {
     await expect(
-      buildCandidates(['bg-brand/50-lum'], baseCss({ space: 'invalid' })),
+      buildCandidates(['bg-brand---50'], baseCss({ space: 'invalid' })),
     ).rejects.toThrow('Invalid luminance color space');
   });
 
@@ -295,67 +304,13 @@ describe('#09 => option validation', () => {
   unknown: true;
 }`;
 
-    await expect(buildCandidates(['bg-brand/50-lum'], css)).rejects.toThrow(
+    await expect(buildCandidates(['bg-brand---50'], css)).rejects.toThrow(
       'unknown option',
     );
   });
 });
 
-describe('#10 => triple-hyphen luminance syntax', () => {
-  let output = '';
-
-  beforeAll(async () => {
-    output = await buildCandidates([
-      'bg-brand---0',
-      'bg-brand---45',
-      'bg-brand---50',
-      'bg-brand---100',
-      'bg-brand---150',
-      'bg-brand---200',
-      'bg-brand---25.5',
-      'bg-brand---.5',
-    ]);
-  });
-
-  const background = (candidate: string) =>
-    getDeclaration(output, candidate, 'background-color');
-
-  test('#01 => renders black at 0', () =>
-    expect(background('bg-brand---0')).toBe('black'));
-
-  test('#02 => mixes black at 45', () =>
-    expect(background('bg-brand---45')).toBe(
-      'color-mix(in oklab, #123456 45%, black)',
-    ));
-
-  test('#03 => mixes black at 50', () =>
-    expect(background('bg-brand---50')).toBe(
-      'color-mix(in oklab, #123456 50%, black)',
-    ));
-
-  test('#04 => keeps the base color at 100', () =>
-    expect(background('bg-brand---100')).toBe('#123456'));
-
-  test('#05 => mixes white at 150', () =>
-    expect(background('bg-brand---150')).toBe(
-      'color-mix(in oklab, #123456 50%, white)',
-    ));
-
-  test('#06 => renders white at 200', () =>
-    expect(background('bg-brand---200')).toBe('white'));
-
-  test('#07 => supports decimal luminance', () =>
-    expect(background('bg-brand---25.5')).toBe(
-      'color-mix(in oklab, #123456 25.5%, black)',
-    ));
-
-  test('#08 => supports leading-dot decimals', () =>
-    expect(background('bg-brand---.5')).toBe(
-      'color-mix(in oklab, #123456 0.5%, black)',
-    ));
-});
-
-describe('#11 => triple-hyphen opacity modifier', () => {
+describe('#10 => opacity modifier', () => {
   let output = '';
 
   beforeAll(async () => {
@@ -473,43 +428,7 @@ describe('#11 => triple-hyphen opacity modifier', () => {
     ));
 });
 
-describe('#12 => arbitrary colors with triple-hyphen syntax', () => {
-  let output = '';
-
-  beforeAll(async () => {
-    output = await buildCandidates([
-      'bg-[#ff0000---150]/50',
-      'bg-[var(--brand)---50]/25',
-      'bg-[rgb(255_0_0)---25]/50',
-      'bg-[--brand---45]/50',
-    ]);
-  });
-
-  const background = (candidate: string) =>
-    getDeclaration(output, candidate, 'background-color');
-
-  test('#01 => supports hex colors', () =>
-    expect(background('bg-[#ff0000---150]/50')).toBe(
-      'color-mix(in oklab, color-mix(in oklab, #ff0000 50%, white) 50%, transparent)',
-    ));
-
-  test('#02 => supports CSS variables', () =>
-    expect(background('bg-[var(--brand)---50]/25')).toBe(
-      'color-mix(in oklab, color-mix(in oklab, var(--brand) 50%, black) 25%, transparent)',
-    ));
-
-  test('#03 => supports rgb colors', () =>
-    expect(background('bg-[rgb(255_0_0)---25]/50')).toBe(
-      'color-mix(in oklab, color-mix(in oklab, rgb(255 0 0) 25%, black) 50%, transparent)',
-    ));
-
-  test('#04 => ignores raw custom property bases', () =>
-    expect(background('bg-[--brand---45]/50')).toBe(
-      'color-mix(in oklab, --brand---45 50%, transparent)',
-    ));
-});
-
-describe('#13 => CSS variable guidance', () => {
+describe('#11 => CSS variable guidance', () => {
   let output = '';
 
   beforeAll(async () => {
@@ -533,7 +452,7 @@ describe('#13 => CSS variable guidance', () => {
     ));
 });
 
-describe('#14 => invalid triple-hyphen forms', () => {
+describe('#12 => invalid syntax forms', () => {
   let output = '';
 
   beforeAll(async () => {
@@ -543,6 +462,7 @@ describe('#14 => invalid triple-hyphen forms', () => {
       'bg-brand---./50',
       'bg-brand---.5.5/50',
       'bg-unknown---45/50',
+      'bg-unknown',
       'bg-[#ff0000]---150/50',
       'bg-(--brand)---45/50',
     ]);
@@ -566,141 +486,45 @@ describe('#14 => invalid triple-hyphen forms', () => {
   test('#05 => ignores unknown named bases', () =>
     expect(background('bg-unknown---45/50')).toBeUndefined());
 
-  test('#06 => ignores a suffix outside arbitrary brackets', () =>
+  test('#06 => ignores unknown bare values', () =>
+    expect(background('bg-unknown')).toBeUndefined());
+
+  test('#07 => ignores a suffix outside arbitrary brackets', () =>
     expect(background('bg-[#ff0000]---150/50')).toBeUndefined());
 
-  test('#07 => ignores a suffix outside variable parentheses', () =>
+  test('#08 => ignores a suffix outside variable parentheses', () =>
     expect(background('bg-(--brand)---45/50')).toBeUndefined());
 });
 
-describe('#15 => range 100 with triple-hyphen syntax', () => {
-  let output = '';
+describe('#13 => space option with opacity', () => {
+  let srgbOutput = '';
+  let combinedOutput = '';
 
   beforeAll(async () => {
-    output = await buildCandidates(
-      [
-        'bg-brand---25',
-        'bg-brand---.5',
-        'bg-brand---50',
-        'bg-brand---100',
-        'bg-brand---101',
-      ],
-      baseCss({ range: 100 }),
+    srgbOutput = await buildCandidates(
+      ['bg-brand---50/50'],
+      baseCss({ space: 'srgb' }),
+    );
+    combinedOutput = await buildCandidates(
+      ['bg-brand---25/50'],
+      baseCss({ range: 100, space: 'oklch' }),
     );
   });
 
-  const background = (candidate: string) =>
-    getDeclaration(output, candidate, 'background-color');
-
-  test('#01 => doubles 25 to the internal 50 percent mix', () =>
-    expect(background('bg-brand---25')).toBe(
-      'color-mix(in oklab, #123456 50%, black)',
-    ));
-
-  test('#02 => doubles .5 to the internal 1 percent mix', () =>
-    expect(background('bg-brand---.5')).toBe(
-      'color-mix(in oklab, #123456 1%, black)',
-    ));
-
-  test('#03 => keeps the base color at 50', () =>
-    expect(background('bg-brand---50')).toBe('#123456'));
-
-  test('#04 => renders white at 100', () =>
-    expect(background('bg-brand---100')).toBe('white'));
-
-  test('#05 => ignores values above 100', () =>
-    expect(background('bg-brand---101')).toBeUndefined());
-});
-
-describe('#16 => space option with triple-hyphen opacity', () => {
-  let output = '';
-
-  beforeAll(async () => {
-    output = await buildCandidates(['bg-brand---50/50'], baseCss({ space: 'srgb' }));
-  });
-
   test('#01 => uses srgb for luminance and oklab for opacity', () =>
-    expect(getDeclaration(output, 'bg-brand---50/50', 'background-color')).toBe(
+    expect(getDeclaration(srgbOutput, 'bg-brand---50/50', 'background-color')).toBe(
       'color-mix(in oklab, color-mix(in srgb, #123456 50%, black) 50%, transparent)',
     ));
-});
 
-describe('#17 => all utilities with triple-hyphen syntax', () => {
-  let output = '';
-
-  beforeAll(async () => {
-    output = await buildCandidates([
-      'bg-brand---150',
-      'text-brand---150',
-      'border-brand---150',
-      'outline-brand---150',
-      'fill-brand---150',
-      'stroke-brand---150',
-      'caret-brand---150',
-      'accent-brand---150',
-      'decoration-brand---150',
-    ]);
-  });
-
-  const value = 'color-mix(in oklab, #123456 50%, white)';
-
-  test('#01 => supports bg', () =>
-    expect(getDeclaration(output, 'bg-brand---150', 'background-color')).toBe(
-      value,
-    ));
-
-  test('#02 => supports text', () =>
-    expect(getDeclaration(output, 'text-brand---150', 'color')).toBe(value));
-
-  test('#03 => supports border', () =>
-    expect(getDeclaration(output, 'border-brand---150', 'border-color')).toBe(
-      value,
-    ));
-
-  test('#04 => supports outline', () =>
-    expect(getDeclaration(output, 'outline-brand---150', 'outline-color')).toBe(
-      value,
-    ));
-
-  test('#05 => supports fill', () =>
-    expect(getDeclaration(output, 'fill-brand---150', 'fill')).toBe(value));
-
-  test('#06 => supports stroke', () =>
-    expect(getDeclaration(output, 'stroke-brand---150', 'stroke')).toBe(value));
-
-  test('#07 => supports caret', () =>
-    expect(getDeclaration(output, 'caret-brand---150', 'caret-color')).toBe(value));
-
-  test('#08 => supports accent', () =>
-    expect(getDeclaration(output, 'accent-brand---150', 'accent-color')).toBe(
-      value,
-    ));
-
-  test('#09 => supports decoration', () =>
+  test('#02 => uses oklch for luminance on range 100 and oklab for opacity', () =>
     expect(
-      getDeclaration(output, 'decoration-brand---150', 'text-decoration-color'),
-    ).toBe(value));
-});
-
-describe('#18 => legacy compatibility', () => {
-  let output = '';
-
-  beforeAll(async () => {
-    output = await buildCandidates(['bg-brand/150-lum', 'bg-brand/.5-lum']);
-  });
-
-  test('#01 => keeps the legacy luminance modifier', () =>
-    expect(getDeclaration(output, 'bg-brand/150-lum', 'background-color')).toBe(
-      'color-mix(in oklab, #123456 50%, white)',
-    ));
-
-  test('#02 => supports leading-dot legacy luminance', () =>
-    expect(getDeclaration(output, 'bg-brand/.5-lum', 'background-color')).toBe(
-      'color-mix(in oklab, #123456 0.5%, black)',
+      getDeclaration(combinedOutput, 'bg-brand---25/50', 'background-color'),
+    ).toBe(
+      'color-mix(in oklab, color-mix(in oklch, #123456 50%, black) 50%, transparent)',
     ));
 });
 
-describe('#19 => exact theme colors win over luminance parsing', () => {
+describe('#14 => exact theme colors win over luminance parsing', () => {
   let output = '';
 
   beforeAll(async () => {
@@ -708,11 +532,16 @@ describe('#19 => exact theme colors win over luminance parsing', () => {
 @theme { --color-brand: #123456; --color-special---45: #abcdef; }
 @plugin '@bemedev/tailwind-luminance';`;
 
-    output = await buildCandidates(['bg-special---45'], css);
+    output = await buildCandidates(['bg-special---45', 'bg-brand---45'], css);
   });
 
   test('#01 => resolves the exact theme color', () =>
     expect(getDeclaration(output, 'bg-special---45', 'background-color')).toBe(
       'var(--color-special---45)',
+    ));
+
+  test('#02 => still parses luminance for other colors', () =>
+    expect(getDeclaration(output, 'bg-brand---45', 'background-color')).toBe(
+      'color-mix(in oklab, #123456 45%, black)',
     ));
 });

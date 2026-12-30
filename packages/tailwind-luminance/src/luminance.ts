@@ -38,16 +38,6 @@ export const LUMINANCE_SUFFIX = /^(.*[^-])---(\d+(?:\.\d+)?|\.\d+)$/;
 const NUMBER_PATTERN = /^(?:\d+(?:\.\d+)?|\.\d+)$/;
 
 /**
- * Pattern matching the legacy `<luminance>-lum` modifier.
- *
- * Kept for backward compatibility. Because the luminance lives in Tailwind's
- * modifier slot, the legacy syntax cannot be combined with an opacity modifier.
- *
- * @see {@linkcode parseLuminanceModifier}
- */
-const LUMINANCE_MODIFIER = /^(\d+(?:\.\d+)?|\.\d+)-lum$/;
-
-/**
  * Normalizes the configured range option to a supported scale.
  *
  * @param range - Raw range value from the plugin options.
@@ -71,42 +61,12 @@ export function normalizeSpace(space?: unknown): ColorSpace {
 }
 
 /**
- * Extracts a luminance value from a legacy Tailwind modifier such as `150-lum`.
+ * Extracts a luminance value from a `<color>---<luminance>` value suffix.
  *
- * Returns `null` when the modifier is not a valid luminance modifier. This is
- * the legacy syntax: prefer the `---` value suffix handled by
- * `parseLuminanceSuffix`. Since legacy luminance uses Tailwind's modifier slot,
- * it cannot be combined with an opacity modifier.
- *
- * @param modifier - Tailwind modifier to inspect.
- * @returns The numeric luminance value, or `null`.
- *
- * @example
- *   ```ts
- *   parseLuminanceModifier('150-lum'); // 150
- *   parseLuminanceModifier('.5-lum'); // 0.5
- *   parseLuminanceModifier('foo'); // null
- *   ```;
- */
-export function parseLuminanceModifier(
-  modifier: string | null | undefined,
-): number | null {
-  if (!modifier) return null;
-
-  const match = LUMINANCE_MODIFIER.exec(modifier);
-  if (!match) return null;
-
-  const value = Number(match[1]);
-  return Number.isFinite(value) ? value : null;
-}
-
-/**
- * Parses a `<color>---<luminance>` value suffix.
- *
- * Returns `null` when `value` is missing or does not match the primary suffix
- * syntax. The returned base color is neither trimmed nor validated, and the
- * luminance range is not checked here; use `buildLuminanceColor` for range
- * validation. Malformed forms such as `brand--45`, `brand----45`, `brand---.`,
+ * Returns `null` when `value` is missing or does not match the suffix syntax.
+ * The returned base color is neither trimmed nor validated, and the luminance
+ * range is not checked here; use `buildLuminanceColor` for range validation.
+ * Malformed forms such as `brand--45`, `brand----45`, `brand---.`,
  * `brand---.5.5`, `brand---`, `brand---45%`, `brand---45-extra` and negative
  * values return `null`.
  *

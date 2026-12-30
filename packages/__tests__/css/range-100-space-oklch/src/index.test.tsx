@@ -18,7 +18,7 @@ describe('#01 => rendered swatches', () => {
   });
 
   test('#01 => renders all swatches', () =>
-    expect(screen.getAllByRole('listitem')).toHaveLength(7));
+    expect(screen.getAllByRole('listitem')).toHaveLength(6));
 
   test('#02 => keeps the primary syntax class', () =>
     expect(screen.getByTestId('swatch-25')).toHaveClass('bg-brand---25'));
@@ -59,11 +59,6 @@ describe('#02 => range 100 with oklch space', () => {
   test('#06 => keeps oklab for the opacity mix at 75', () =>
     expect(background('bg-brand---75/50')).toBe(
       'color-mix(in oklab, color-mix(in oklch, #123456 50%, white) 50%, transparent)',
-    ));
-
-  test('#07 => keeps the legacy modifier working', () =>
-    expect(background('bg-brand/75-lum')).toBe(
-      'color-mix(in oklch, #123456 50%, white)',
     ));
 });
 

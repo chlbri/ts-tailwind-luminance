@@ -7,7 +7,6 @@ import {
   normalizeOpacityModifier,
   normalizeRange,
   normalizeSpace,
-  parseLuminanceModifier,
   parseLuminanceSuffix,
 } from './luminance';
 import { validateOptions } from './options';
@@ -21,7 +20,6 @@ export {
   normalizeOpacityModifier,
   normalizeRange,
   normalizeSpace,
-  parseLuminanceModifier,
   parseLuminanceSuffix,
 } from './luminance';
 export { COLOR_SPACES, isColorSpace, validateOptions } from './options';
@@ -65,11 +63,9 @@ type LuminancePlugin = {
 /**
  * Tailwind CSS plugin that adds luminance modifiers to color utilities.
  *
- * The primary syntax is `<utility>-<color>---<luminance>` with an optional
- * `/<opacity>` modifier, for example `bg-red-500---45/50`, `text-brand---150`
- * or `bg-[var(--brand)---45]/50`. The legacy `/<luminance>-lum` modifier
- * remains supported for backward compatibility, but it consumes Tailwind's
- * modifier slot and therefore cannot be combined with an opacity.
+ * The syntax is `<utility>-<color>---<luminance>` with an optional `/<opacity>`
+ * modifier, for example `bg-red-500---45/50`, `text-brand---150` or
+ * `bg-[var(--brand)---45]/50`.
  *
  * CSS variable shorthand guidance: `bg-(--brand---45)/50` is handled by
  * Tailwind core for a precomputed `--brand---45` variable, not by this plugin.
@@ -89,26 +85,21 @@ const luminancePlugin: LuminancePlugin = plugin.withOptions<LuminanceOptions>(
     /**
      * Registers luminance utilities for every supported color property.
      *
-     * Two value forms are handled by each utility:
+     * Each utility handles the `---<luminance>` suffix parsed from the utility
+     * value. Named bases are validated against the flattened theme colors by
+     * the `__BARE_VALUE__` hook before the handler runs; arbitrary values may
+     * supply any CSS color except a raw custom property starting with `--`,
+     * which is rejected to avoid hijacking `bg-[--brand---45]/50`.
      *
-     * 1. The primary `---<luminance>` suffix parsed from the utility value.
-     *    Named bases are validated against the flattened theme colors by the
-     *    `__BARE_VALUE__` hook before the handler runs; arbitrary values may
-     *    supply any CSS color except a raw custom property starting with `--`,
-     *    which is rejected to avoid hijacking `bg-[--brand---45]/50`.
-     * 2. The legacy `<luminance>-lum` modifier, which uses the theme color
-     *    directly or the arbitrary value as-is.
-     *
-     * When a primary suffix is present, an optional opacity modifier is
-     * normalized with `normalizeOpacityModifier` and applied with
-     * `applyOpacity`. An invalid opacity modifier returns an empty object so
-     * the utility is not emitted.
+     * An optional opacity modifier is normalized with
+     * `normalizeOpacityModifier` and applied with `applyOpacity`. An invalid
+     * opacity modifier returns an empty object so the utility is not emitted.
      *
      * @param api - Tailwind plugin API of type interface {@linkcode PluginAPI}.
      *
      * @see {@linkcode buildLuminanceColor} | {@linkcode flattenColors}
-     *   | {@linkcode parseLuminanceSuffix} | {@linkcode parseLuminanceModifier}
-     *   | {@linkcode normalizeOpacityModifier} | {@linkcode applyOpacity}
+     *   | {@linkcode parseLuminanceSuffix} | {@linkcode normalizeOpacityModifier}
+     *   | {@linkcode applyOpacity}
      */
     function luminancePluginHandler({ matchUtilities, theme }: PluginAPI) {
       const colors = flattenColors(theme('colors'));
@@ -133,34 +124,26 @@ const luminancePlugin: LuminancePlugin = plugin.withOptions<LuminanceOptions>(
           {
             [utility]: (value, { modifier }) => {
               const parsed = parseLuminanceSuffix(value);
+              if (!parsed) return {};
 
-              if (parsed) {
-                const base =
-                  colors[parsed.color] ??
-                  (parsed.color.startsWith('--') ? null : parsed.color);
+              const base =
+                colors[parsed.color] ??
+                (parsed.color.startsWith('--') ? null : parsed.color);
 
-                if (!base) return {};
+              if (!base) return {};
 
-                const color = buildLuminanceColor(base, parsed.luminance, {
-                  range,
-                  space,
-                });
-                if (!color) return {};
+              const color = buildLuminanceColor(base, parsed.luminance, {
+                range,
+                space,
+              });
+              if (!color) return {};
 
-                if (modifier === null) return { [property]: color };
+              if (modifier === null) return { [property]: color };
 
-                const opacity = normalizeOpacityModifier(modifier);
-                if (opacity === null) return {};
+              const opacity = normalizeOpacityModifier(modifier);
+              if (opacity === null) return {};
 
-                return { [property]: applyOpacity(color, opacity) };
-              }
-
-              const luminance = parseLuminanceModifier(modifier);
-              if (luminance === null) return {};
-
-              const color = buildLuminanceColor(value, luminance, { range, space });
-
-              return color ? { [property]: color } : {};
+              return { [property]: applyOpacity(color, opacity) };
             },
           },
           { values, modifiers: 'any' },

@@ -8,7 +8,7 @@
 </summary>
 
 - Rename package to `@bemedev/tailwind-luminance`
-- Implement the `-lum` luminance modifier plugin for Tailwind CSS v4 color utilities
+- Implement the `---` luminance suffix plugin for Tailwind CSS v4 color utilities
 - Add runtime validation for the `range` and `space` plugin options
 - Add CSS integration test scenarios for ranges and color spaces
 - Document usage and options in README
@@ -30,7 +30,7 @@
 </summary>
 
 - Add Tailwind CSS v4 luminance plugin
-- Add `-lum` modifier support for color utilities
+- Add `---` luminance suffix support for color utilities
 - Add `range` and `space` options with runtime validation
 - Add full package test coverage
 - Add README usage and options documentation
