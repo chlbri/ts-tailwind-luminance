@@ -2,6 +2,7 @@ packages:
   - 'apps/*'
   - 'packages/tailwind-luminance'
   - 'packages/__tests__/*'
+  - 'packages/__tests__/css/*'
 
 allowBuilds:
   '@parcel/watcher': true

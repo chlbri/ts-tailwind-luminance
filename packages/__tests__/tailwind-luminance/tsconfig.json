@@ -1,4 +1,1 @@
-{
-  "extends": "../../../tsconfig.json",
-  "compilerOptions": { "outDir": "./lib", "rootDir": "./src" }
-}
+{ "extends": "../../../tsconfig.json" }

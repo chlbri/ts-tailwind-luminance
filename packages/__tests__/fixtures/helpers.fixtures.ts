@@ -7,11 +7,22 @@ import { compile } from 'tailwindcss';
 
 const require = createRequire(import.meta.url);
 
+/**
+ * Options injected into the luminance `@plugin` block for generated test CSS.
+ */
 export interface CompileOptions {
   range?: string | number | null;
   space?: string | number | null;
 }
 
+/**
+ * Builds a minimal Tailwind stylesheet that registers the luminance plugin with
+ * the provided options.
+ *
+ * @param options - Plugin options converted into CSS declarations.
+ *
+ * @returns The generated Tailwind stylesheet.
+ */
 export const baseCss = (options: CompileOptions = {}) => {
   const declarations = [
     options.range !== undefined ? `range: ${options.range};` : null,
@@ -27,9 +38,18 @@ export const baseCss = (options: CompileOptions = {}) => {
   return `@import 'tailwindcss';\n@theme { --color-brand: #123456; }\n${pluginRule}`;
 };
 
-const compileCss = async (css: string) =>
+/**
+ * Compiles Tailwind CSS resolving `tailwindcss` and the luminance plugin from
+ * the workspace.
+ *
+ * @param css - Tailwind source CSS.
+ * @param base - Base directory used to resolve relative imports.
+ *
+ * @returns The Tailwind compiler instance.
+ */
+const compileCss = async (css: string, base = process.cwd()) =>
   compile(css, {
-    base: process.cwd(),
+    base,
     loadStylesheet: async (id, base) => {
       const path =
         id === 'tailwindcss'
@@ -51,14 +71,47 @@ const compileCss = async (css: string) =>
     },
   });
 
+/**
+ * Builds utilities for candidate classes using the default test stylesheet or a
+ * provided CSS source.
+ *
+ * @param candidates - Tailwind class candidates to build.
+ * @param css - Optional stylesheet source, defaults to `{@linkcode baseCss}`.
+ *
+ * @returns The generated CSS.
+ */
 export const buildCandidates = async (candidates: string[], css = baseCss()) => {
   const compiler = await compileCss(css);
+  return compiler.build(candidates);
+};
+
+/**
+ * Compiles a scenario stylesheet the same way a Tailwind v4 app does, resolving
+ * `tailwindcss` and the luminance plugin from the workspace.
+ *
+ * @param cssPath - Absolute path to the scenario stylesheet.
+ * @param candidates - Class candidates to build.
+ *
+ * @returns The generated CSS.
+ */
+export const buildScenario = async (cssPath: string, candidates: string[]) => {
+  const css = await readFile(cssPath, 'utf8');
+  const compiler = await compileCss(css, dirname(cssPath));
   return compiler.build(candidates);
 };
 
 const escapeClassName = (candidate: string) =>
   candidate.replace(/[^a-zA-Z0-9_-]/g, char => `\\${char}`);
 
+/**
+ * Reads the last value of a CSS property generated for a candidate selector.
+ *
+ * @param output - Generated CSS.
+ * @param candidate - Original Tailwind class candidate.
+ * @param property - CSS property to read.
+ *
+ * @returns The declaration value, or `undefined` when not found.
+ */
 export const getDeclaration = (
   output: string,
   candidate: string,

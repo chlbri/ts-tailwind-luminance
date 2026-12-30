@@ -1,4 +1,8 @@
-import { baseCss, buildCandidates, getDeclaration } from './helpers.fixtures';
+import {
+  baseCss,
+  buildCandidates,
+  getDeclaration,
+} from '../../fixtures/helpers.fixtures';
 
 describe('#01 => default 0-200 scale', () => {
   let output = '';

@@ -1,0 +1,10 @@
+{
+  "extends": "../../../../tsconfig.json",
+  "include": ["**/*.ts", "**/*.tsx", "**/*.d.ts"],
+  "compilerOptions": {
+    "jsx": "react-jsx",
+    "types": ["node", "vite/client", "vitest/globals"],
+    "paths": { "~/*": ["./src/*"] }
+  },
+  "exclude": [".output", ".nitro", ".tanstack", "node_modules"]
+}
