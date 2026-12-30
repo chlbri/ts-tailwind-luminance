@@ -27,6 +27,22 @@ export type ColorSpace =
   | 'oklch';
 
 /**
+ * Parsed result of a `<color>---<luminance>` value suffix.
+ */
+export type LuminanceSuffix = {
+  /**
+   * Base color name or arbitrary CSS color without the `---<luminance>`
+   * suffix.
+   */
+  color: string;
+
+  /**
+   * Numeric luminance parsed from the suffix, on the configured scale.
+   */
+  luminance: number;
+};
+
+/**
  * Options accepted by the luminance Tailwind plugin.
  */
 export type LuminanceOptions = {

@@ -18,10 +18,10 @@ describe('#01 => rendered swatches', () => {
   });
 
   test('#01 => renders all swatches', () =>
-    expect(screen.getAllByRole('listitem')).toHaveLength(5));
+    expect(screen.getAllByRole('listitem')).toHaveLength(7));
 
-  test('#02 => keeps the 25-lum class', () =>
-    expect(screen.getByTestId('swatch-25')).toHaveClass('bg-brand/25-lum'));
+  test('#02 => keeps the primary syntax class', () =>
+    expect(screen.getByTestId('swatch-25')).toHaveClass('bg-brand---25'));
 });
 
 describe('#02 => 0-100 scale option', () => {
@@ -38,23 +38,33 @@ describe('#02 => 0-100 scale option', () => {
     getDeclaration(output, candidate, 'background-color');
 
   test('#01 => renders black at 0', () =>
-    expect(background('bg-brand/0-lum')).toBe('black'));
+    expect(background('bg-brand---0')).toBe('black'));
 
   test('#02 => mixes black at 25', () =>
-    expect(background('bg-brand/25-lum')).toBe(
+    expect(background('bg-brand---25')).toBe(
       'color-mix(in oklab, #123456 50%, black)',
     ));
 
   test('#03 => keeps the base color at 50', () =>
-    expect(background('bg-brand/50-lum')).toBe('#123456'));
+    expect(background('bg-brand---50')).toBe('#123456'));
 
   test('#04 => mixes white at 75', () =>
-    expect(background('bg-brand/75-lum')).toBe(
+    expect(background('bg-brand---75')).toBe(
       'color-mix(in oklab, #123456 50%, white)',
     ));
 
   test('#05 => renders white at 100', () =>
-    expect(background('bg-brand/100-lum')).toBe('white'));
+    expect(background('bg-brand---100')).toBe('white'));
+
+  test('#06 => nests an opacity mix at 75', () =>
+    expect(background('bg-brand---75/50')).toBe(
+      'color-mix(in oklab, color-mix(in oklab, #123456 50%, white) 50%, transparent)',
+    ));
+
+  test('#07 => keeps the legacy modifier working', () =>
+    expect(background('bg-brand/75-lum')).toBe(
+      'color-mix(in oklab, #123456 50%, white)',
+    ));
 });
 
 describe('#03 => vite config wiring', () => {

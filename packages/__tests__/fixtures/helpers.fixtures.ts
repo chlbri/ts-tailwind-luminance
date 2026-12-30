@@ -122,7 +122,20 @@ export const getDeclaration = (
   if (selectorIndex === -1) return undefined;
 
   const openBrace = output.indexOf('{', selectorIndex);
-  const closeBrace = output.indexOf('}', openBrace);
+  let depth = 0;
+  let closeBrace = -1;
+  for (let index = openBrace; index < output.length; index++) {
+    if (output[index] === '{') depth++;
+    else if (output[index] === '}') {
+      depth--;
+      if (depth === 0) {
+        closeBrace = index;
+        break;
+      }
+    }
+  }
+  if (closeBrace === -1) return undefined;
+
   const rule = output.slice(openBrace + 1, closeBrace);
   const matches = [
     ...rule.matchAll(new RegExp(`^\\s*${property}:\\s*([^;]+);`, 'gm')),

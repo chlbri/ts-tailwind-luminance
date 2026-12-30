@@ -18,10 +18,10 @@ describe('#01 => rendered swatches', () => {
   });
 
   test('#01 => renders all swatches', () =>
-    expect(screen.getAllByRole('listitem')).toHaveLength(5));
+    expect(screen.getAllByRole('listitem')).toHaveLength(7));
 
-  test('#02 => keeps the 150-lum class', () =>
-    expect(screen.getByTestId('swatch-150')).toHaveClass('bg-brand/150-lum'));
+  test('#02 => keeps the primary syntax class', () =>
+    expect(screen.getByTestId('swatch-150')).toHaveClass('bg-brand---150'));
 });
 
 describe('#02 => display-p3 color space option', () => {
@@ -38,23 +38,33 @@ describe('#02 => display-p3 color space option', () => {
     getDeclaration(output, candidate, 'background-color');
 
   test('#01 => renders black at 0', () =>
-    expect(background('bg-brand/0-lum')).toBe('black'));
+    expect(background('bg-brand---0')).toBe('black'));
 
   test('#02 => mixes black in display-p3 at 50', () =>
-    expect(background('bg-brand/50-lum')).toBe(
+    expect(background('bg-brand---50')).toBe(
       'color-mix(in display-p3, #123456 50%, black)',
     ));
 
   test('#03 => keeps the base color at 100', () =>
-    expect(background('bg-brand/100-lum')).toBe('#123456'));
+    expect(background('bg-brand---100')).toBe('#123456'));
 
   test('#04 => mixes white in display-p3 at 150', () =>
-    expect(background('bg-brand/150-lum')).toBe(
+    expect(background('bg-brand---150')).toBe(
       'color-mix(in display-p3, #123456 50%, white)',
     ));
 
   test('#05 => renders white at 200', () =>
-    expect(background('bg-brand/200-lum')).toBe('white'));
+    expect(background('bg-brand---200')).toBe('white'));
+
+  test('#06 => keeps oklab for the opacity mix at 150', () =>
+    expect(background('bg-brand---150/50')).toBe(
+      'color-mix(in oklab, color-mix(in display-p3, #123456 50%, white) 50%, transparent)',
+    ));
+
+  test('#07 => keeps the legacy modifier working', () =>
+    expect(background('bg-brand/150-lum')).toBe(
+      'color-mix(in display-p3, #123456 50%, white)',
+    ));
 });
 
 describe('#03 => vite config wiring', () => {

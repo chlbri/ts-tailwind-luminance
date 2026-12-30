@@ -1,9 +1,11 @@
 const SWATCHES = [
-  { value: '0', className: 'bg-brand/0-lum' },
-  { value: '25', className: 'bg-brand/25-lum' },
-  { value: '50', className: 'bg-brand/50-lum' },
-  { value: '75', className: 'bg-brand/75-lum' },
-  { value: '100', className: 'bg-brand/100-lum' },
+  { value: '0', className: 'bg-brand---0' },
+  { value: '25', className: 'bg-brand---25' },
+  { value: '50', className: 'bg-brand---50' },
+  { value: '75', className: 'bg-brand---75' },
+  { value: '100', className: 'bg-brand---100' },
+  { value: 'opacity', className: 'bg-brand---75/50' },
+  { value: 'legacy', className: 'bg-brand/75-lum' },
 ];
 
 export function Swatches() {

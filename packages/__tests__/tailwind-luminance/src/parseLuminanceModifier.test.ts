@@ -35,4 +35,7 @@ describe('#01 => parseLuminanceModifier', () => {
 
   test('#12 => returns null when the number overflows', () =>
     expect(parseLuminanceModifier('9'.repeat(400) + '-lum')).toBeNull());
+
+  test('#13 => parses a leading-dot decimal', () =>
+    expect(parseLuminanceModifier('.5-lum')).toBe(0.5));
 });
