@@ -1,16 +1,46 @@
-/** Supported luminance scales. */
+/**
+ * Supported luminance scales for the plugin.
+ *
+ * - `200`: `0` is black, `100` is the current color and `200` is white.
+ * - `100`: `0` is black, `50` is the current color and `100` is white.
+ */
 export type LuminanceRange = 100 | 200;
 
-/** Options accepted by the Tailwind luminance plugin. */
-export interface LuminanceOptions {
+/**
+ * Color interpolation spaces supported by CSS `color-mix()`.
+ */
+export type ColorSpace =
+  | 'srgb'
+  | 'srgb-linear'
+  | 'display-p3'
+  | 'a98-rgb'
+  | 'prophoto-rgb'
+  | 'rec2020'
+  | 'lab'
+  | 'oklab'
+  | 'xyz'
+  | 'xyz-d50'
+  | 'xyz-d65'
+  | 'hsl'
+  | 'hwb'
+  | 'lch'
+  | 'oklch';
+
+/**
+ * Options accepted by the luminance Tailwind plugin.
+ */
+export type LuminanceOptions = {
   /**
-   * Luminance scale.
+   * Luminance scale of type {@linkcode LuminanceRange} to use.
    *
    * - `200` (default): `0` is black, `100` is the base color and `200` is white.
    * - `100`: `0` is black, `50` is the base color and `100` is white.
    */
   range?: LuminanceRange;
 
-  /** Interpolation color space used by `color-mix()`. Defaults to `oklab`. */
-  space?: string;
-}
+  /**
+   * Color interpolation space of type {@linkcode ColorSpace} used by
+   * `color-mix()`. Defaults to `oklab`.
+   */
+  space?: ColorSpace;
+};

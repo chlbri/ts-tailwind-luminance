@@ -1,26 +1,51 @@
-import type { LuminanceOptions, LuminanceRange } from './types';
+import { isColorSpace } from './options';
+import type { ColorSpace, LuminanceOptions, LuminanceRange } from './types';
 
+/**
+ * Default luminance scale, using `0-200` where `100` is the base color.
+ */
 export const DEFAULT_RANGE: LuminanceRange = 200;
-export const DEFAULT_SPACE = 'oklab';
 
+/**
+ * Default color interpolation space used by `color-mix()`.
+ */
+export const DEFAULT_SPACE: ColorSpace = 'oklab';
+
+/**
+ * Pattern matching a numeric modifier followed by the `-lum` suffix.
+ */
 const LUMINANCE_MODIFIER = /^(\d+(?:\.\d+)?)-lum$/;
 
-/** Normalizes the configured range option to a supported scale. */
+/**
+ * Normalizes the configured range option to a supported scale.
+ *
+ * @param range - Raw range value from the plugin options.
+ * @returns The normalized type {@linkcode LuminanceRange}.
+ */
 export function normalizeRange(range?: number | string): LuminanceRange {
   return Number(range) === 100 ? 100 : DEFAULT_RANGE;
 }
 
-/** Normalizes the color interpolation space option. */
-export function normalizeSpace(space?: unknown): string {
+/**
+ * Normalizes the configured color interpolation space option.
+ *
+ * @param space - Raw space value from the plugin options.
+ * @returns A supported type {@linkcode ColorSpace}, or the default when the
+ *   value is invalid.
+ */
+export function normalizeSpace(space?: unknown): ColorSpace {
   if (typeof space !== 'string') return DEFAULT_SPACE;
   const normalized = space.trim();
-  return normalized.length > 0 ? normalized : DEFAULT_SPACE;
+  return isColorSpace(normalized) ? normalized : DEFAULT_SPACE;
 }
 
 /**
  * Extracts a luminance value from a Tailwind modifier such as `150-lum`.
  *
- * Returns `null` when the modifier is not a luminance modifier.
+ * Returns `null` when the modifier is not a valid luminance modifier.
+ *
+ * @param modifier - Tailwind modifier to inspect.
+ * @returns The numeric luminance value, or `null`.
  */
 export function parseLuminanceModifier(
   modifier: string | null | undefined,
@@ -35,9 +60,14 @@ export function parseLuminanceModifier(
 }
 
 /**
- * Converts a scale value to the internal 0-200 luminance scale.
+ * Converts a scale value to the internal `0-200` luminance scale.
  *
- * Returns `null` when the value is outside the configured range.
+ * Returns `null` when the value is outside the configured type
+ * {@linkcode LuminanceRange}.
+ *
+ * @param luminance - Luminance value on the configured scale.
+ * @param range - Scale used by the value.
+ * @returns The normalized luminance, or `null`.
  */
 export function normalizeLuminance(
   luminance: number,
@@ -51,9 +81,23 @@ export function normalizeLuminance(
   return range === 100 ? luminance * 2 : luminance;
 }
 
+/**
+ * Formats a number for use in a CSS percentage without trailing zeros.
+ *
+ * @param value - Number to format.
+ * @returns The formatted number as a string.
+ */
 const formatNumber = (value: number): string => `${Number(value.toFixed(4))}`;
 
-/** Builds the CSS color value for a base color and luminance value. */
+/**
+ * Builds the CSS color value for a base color and luminance value.
+ *
+ * @param color - Base CSS color or resolved Tailwind theme color.
+ * @param luminance - Luminance value on the configured range.
+ * @param options - Optional range and color interpolation space from interface
+ *   {@linkcode LuminanceOptions}.
+ * @returns A CSS color value, or `null` when the inputs are invalid.
+ */
 export function buildLuminanceColor(
   color: string,
   luminance: number,

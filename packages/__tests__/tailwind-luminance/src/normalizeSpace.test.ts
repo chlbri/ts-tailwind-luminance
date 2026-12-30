@@ -21,4 +21,7 @@ describe('#01 => normalizeSpace', () => {
 
   test('#07 => keeps a valid space', () =>
     expect(normalizeSpace('oklch')).toBe('oklch'));
+
+  test('#08 => defaults to oklab for an unknown space', () =>
+    expect(normalizeSpace('invalid')).toBe('oklab'));
 });

@@ -8,8 +8,8 @@ import { compile } from 'tailwindcss';
 const require = createRequire(import.meta.url);
 
 export interface CompileOptions {
-  range?: 100 | 200;
-  space?: string;
+  range?: string | number | null;
+  space?: string | number | null;
 }
 
 export const baseCss = (options: CompileOptions = {}) => {

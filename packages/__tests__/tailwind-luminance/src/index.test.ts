@@ -192,6 +192,17 @@ describe('#05 => color space option', () => {
       'color-mix(in oklch, #123456 50%, black)',
     );
   });
+
+  test('#03 => supports range and space together', async () => {
+    const output = await buildCandidates(
+      ['bg-brand/25-lum'],
+      baseCss({ range: 100, space: 'srgb' }),
+    );
+
+    expect(getDeclaration(output, 'bg-brand/25-lum', 'background-color')).toBe(
+      'color-mix(in srgb, #123456 50%, black)',
+    );
+  });
 });
 
 describe('#06 => normal utilities are unaffected', () => {
@@ -251,6 +262,31 @@ describe('#08 => Tailwind scanner', () => {
     const output = await buildCandidates([], css);
     expect(getDeclaration(output, 'bg-brand/50-lum', 'background-color')).toBe(
       'color-mix(in oklab, #123456 50%, black)',
+    );
+  });
+});
+
+describe('#09 => option validation', () => {
+  test('#01 => rejects an invalid range', async () => {
+    await expect(
+      buildCandidates(['bg-brand/50-lum'], baseCss({ range: 150 })),
+    ).rejects.toThrow('Expected 100 or 200');
+  });
+
+  test('#02 => rejects an invalid color space', async () => {
+    await expect(
+      buildCandidates(['bg-brand/50-lum'], baseCss({ space: 'invalid' })),
+    ).rejects.toThrow('Invalid luminance color space');
+  });
+
+  test('#03 => rejects unknown options', async () => {
+    const css = `@import 'tailwindcss';
+@plugin '@bemedev/tailwind-luminance' {
+  unknown: true;
+}`;
+
+    await expect(buildCandidates(['bg-brand/50-lum'], css)).rejects.toThrow(
+      'unknown option',
     );
   });
 });

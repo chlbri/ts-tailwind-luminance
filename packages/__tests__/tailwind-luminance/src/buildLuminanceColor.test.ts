@@ -64,14 +64,14 @@ describe('#01 => buildLuminanceColor', () => {
       'color-mix(in srgb, #123456 50%, black)',
     ));
 
-  test('#16 => trims a custom color space', () =>
-    expect(buildLuminanceColor('#123456', 50, { space: ' oklch ' })).toBe(
+  test('#16 => uses the oklch color space', () =>
+    expect(buildLuminanceColor('#123456', 50, { space: 'oklch' })).toBe(
       'color-mix(in oklch, #123456 50%, black)',
     ));
 
-  test('#17 => defaults for an empty color space', () =>
-    expect(buildLuminanceColor('#123456', 50, { space: '' })).toBe(
-      'color-mix(in oklab, #123456 50%, black)',
+  test('#17 => uses the hsl color space', () =>
+    expect(buildLuminanceColor('#123456', 50, { space: 'hsl' })).toBe(
+      'color-mix(in hsl, #123456 50%, black)',
     ));
 
   test('#18 => returns null for an empty color', () =>
