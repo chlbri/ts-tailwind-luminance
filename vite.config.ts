@@ -267,7 +267,7 @@ export default defineConfig({
 
     projects: [
       'packages/__tests__/project1/vite.config.ts',
-      'packages/core/vite.config.ts',
+      'packages/tailwind-luminance/vite.config.ts',
       'apps/tan-react/vite.config.ts',
     ],
   },

@@ -13,7 +13,7 @@
   },
   "devDependencies": {
     "@bemedev/dev-utils": "catalog:",
-    "@bemedev/new-package-name-to-change": "workspace:^",
+    "@bemedev/tailwind-luminance": "workspace:^",
     "typescript": "catalog:",
     "vite-plus": "catalog:"
   }
