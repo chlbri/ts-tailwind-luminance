@@ -8,10 +8,14 @@
 </summary>
 
 - Rename package to `@bemedev/tailwind-luminance`
-- Implement the `---` luminance suffix plugin for Tailwind CSS v4 color utilities
+- **Breaking:** replace the legacy modifier with the `---<luminance>` suffix syntax
+- Add optional `/<opacity>` modifier with `oklab` `color-mix()` output
+- Add `parseLuminanceSuffix`, `normalizeOpacityModifier` and `applyOpacity` helpers
+- Add `LuminanceSuffix` type
 - Add runtime validation for the `range` and `space` plugin options
 - Add CSS integration test scenarios for ranges and color spaces
-- Document usage and options in README
+- Document the `---` syntax, opacity behavior, CSS variable guidance and caveats in
+  README
 - Refactor tests to use shared setup hooks
 - <u>Test coverage **_100%_**</u>
 

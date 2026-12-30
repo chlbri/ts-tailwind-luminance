@@ -232,6 +232,7 @@ cases:
 | `LuminanceOptions`         | type     | Options accepted by the luminance plugin.                                |
 | `LuminanceRange`           | type     | Supported luminance scales (`100` or `200`).                             |
 | `LuminanceSuffix`          | type     | Parsed `<color>---<luminance>` suffix result.                            |
+| `LuminanceUtility`         | type     | Utility prefixes supported by the plugin.                                |
 
 <br/>
 
