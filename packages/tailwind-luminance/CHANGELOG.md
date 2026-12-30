@@ -1,5 +1,24 @@
 ## CHANGELOG
 
+<details>
+<summary>
+
+## **[0.1.0] - 30/12/2026** => _09:54_
+
+</summary>
+
+- Rename package to `@bemedev/tailwind-luminance`
+- Implement the `-lum` luminance modifier plugin for Tailwind CSS v4 color utilities
+- Add runtime validation for the `range` and `space` plugin options
+- Add CSS integration test scenarios for ranges and color spaces
+- Document usage and options in README
+- Refactor tests to use shared setup hooks
+- <u>Test coverage **_100%_**</u>
+
+</details>
+
+<br/>
+
 <br/>
 <br/>
 

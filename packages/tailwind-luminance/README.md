@@ -135,6 +135,28 @@ error during the build. Omitted options use their defaults.
 
 <br/>
 
+## API
+
+Besides the default plugin, the package exports helpers and types for advanced use
+cases:
+
+| Export                   | Kind     | Description                                                              |
+| ------------------------ | -------- | ------------------------------------------------------------------------ |
+| `flattenColors`          | function | Flattens a Tailwind color theme object into `color-name` to value pairs. |
+| `buildLuminanceColor`    | function | Builds the CSS color value for a base color and luminance value.         |
+| `normalizeLuminance`     | function | Converts a scale value to the internal `0-200` luminance scale.          |
+| `normalizeRange`         | function | Normalizes the configured range option.                                  |
+| `normalizeSpace`         | function | Normalizes the configured color interpolation space option.              |
+| `parseLuminanceModifier` | function | Extracts a luminance value from a `-lum` modifier.                       |
+| `validateOptions`        | function | Validates runtime plugin options before they are used.                   |
+| `COLOR_SPACES`           | constant | List of supported color interpolation spaces.                            |
+| `isColorSpace`           | function | Checks whether a runtime value is a supported color space.               |
+| `ColorSpace`             | type     | Supported CSS `color-mix()` interpolation spaces.                        |
+| `LuminanceOptions`       | type     | Options accepted by the luminance plugin.                                |
+| `LuminanceRange`         | type     | Supported luminance scales (`100` or `200`).                             |
+
+<br/>
+
 ## How it works
 
 Luminance values are mapped to the internal `0-200` scale and emitted as CSS

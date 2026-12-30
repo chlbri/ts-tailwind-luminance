@@ -1,6 +1,6 @@
 {
   "name": "@bemedev/tailwind-luminance",
-  "version": "0.0.1",
+  "version": "0.1.0",
   "description": "A Tailwind CSS v4 plugin that adjusts the luminance of any color with a `-lum` modifier, e.g. `bg-red-500/150-lum`. The default 0-200 scale treats 0 as black, 100 as the current color and 200 as white; an optional 0-100 scale treats 50 as the current color.",
   "keywords": [
     "tailwindcss",

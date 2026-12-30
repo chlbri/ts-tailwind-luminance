@@ -1,7 +1,8 @@
 import type { ColorSpace, LuminanceOptions } from './types';
 
 /**
- * CSS color interpolation spaces accepted by the `color-mix()` function.
+ * CSS color interpolation spaces of type {@linkcode ColorSpace} accepted by
+ * the `color-mix()` function.
  */
 export const COLOR_SPACES = [
   'srgb',

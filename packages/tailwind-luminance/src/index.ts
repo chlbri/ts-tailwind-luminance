@@ -38,6 +38,8 @@ const PROPERTY_MAP = {
 
 /**
  * Utility prefixes supported by the luminance plugin.
+ *
+ * @see {@linkcode PROPERTY_MAP}
  */
 export type LuminanceUtility = keyof typeof PROPERTY_MAP;
 
@@ -54,6 +56,8 @@ type LuminancePlugin = {
  *
  * Accepts options of type interface {@linkcode LuminanceOptions} and validates
  * them before registering utilities.
+ *
+ * @see {@linkcode validateOptions} | {@linkcode PROPERTY_MAP}
  */
 const luminancePlugin: LuminancePlugin = plugin.withOptions<LuminanceOptions>(
   (options = {}) => {
@@ -62,7 +66,11 @@ const luminancePlugin: LuminancePlugin = plugin.withOptions<LuminanceOptions>(
     /**
      * Registers luminance utilities for every supported color property.
      *
-     * @param api - Tailwind plugin API.
+     * @param api - Tailwind plugin API of type interface {@linkcode PluginAPI}.
+     *
+     * @see {@linkcode buildLuminanceColor} | {@linkcode flattenColors}
+     *   | {@linkcode normalizeRange} | {@linkcode normalizeSpace}
+     *   | {@linkcode parseLuminanceModifier}
      */
     function luminancePluginHandler({ matchUtilities, theme }: PluginAPI) {
       const colors = flattenColors(theme('colors'));

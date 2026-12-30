@@ -9,6 +9,8 @@
  * @param prefix - Optional prefix added to each resulting color name.
  * @param result - Result object to mutate and return.
  * @returns A flat record mapping color names to CSS color values.
+ *
+ * @see {@linkcode flattenColors}
  */
 export function flattenColors(
   colors: unknown,

@@ -2,12 +2,14 @@ import { isColorSpace } from './options';
 import type { ColorSpace, LuminanceOptions, LuminanceRange } from './types';
 
 /**
- * Default luminance scale, using `0-200` where `100` is the base color.
+ * Default luminance scale of type {@linkcode LuminanceRange}, using
+ * `0-200` where `100` is the base color.
  */
 export const DEFAULT_RANGE: LuminanceRange = 200;
 
 /**
- * Default color interpolation space used by `color-mix()`.
+ * Default color interpolation space of type {@linkcode ColorSpace} used by
+ * `color-mix()`.
  */
 export const DEFAULT_SPACE: ColorSpace = 'oklab';
 
@@ -46,6 +48,8 @@ export function normalizeSpace(space?: unknown): ColorSpace {
  *
  * @param modifier - Tailwind modifier to inspect.
  * @returns The numeric luminance value, or `null`.
+ *
+ * @see {@linkcode LUMINANCE_MODIFIER}
  */
 export function parseLuminanceModifier(
   modifier: string | null | undefined,
@@ -68,6 +72,8 @@ export function parseLuminanceModifier(
  * @param luminance - Luminance value on the configured scale.
  * @param range - Scale used by the value.
  * @returns The normalized luminance, or `null`.
+ *
+ * @see {@linkcode normalizeRange}
  */
 export function normalizeLuminance(
   luminance: number,
@@ -97,6 +103,9 @@ const formatNumber = (value: number): string => `${Number(value.toFixed(4))}`;
  * @param options - Optional range and color interpolation space from interface
  *   {@linkcode LuminanceOptions}.
  * @returns A CSS color value, or `null` when the inputs are invalid.
+ *
+ * @see {@linkcode normalizeLuminance} | {@linkcode normalizeRange}
+ *   | {@linkcode normalizeSpace}
  */
 export function buildLuminanceColor(
   color: string,
