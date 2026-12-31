@@ -5,6 +5,7 @@
   "type": "module",
   "scripts": {
     "p-q": "pretty-quick",
+    "dev": "vp dev",
     "posttest": "vp fmt",
     "rm:lib": "vp dlx rimraf ./lib",
     "test:coverage": "vp test run",
@@ -16,6 +17,7 @@
     "@bemedev/tailwind-luminance": "workspace:^",
     "@tanstack/react-router": "catalog:",
     "@tanstack/react-start": "catalog:",
+    "cn": "catalog:",
     "react": "catalog:",
     "react-dom": "catalog:"
   },

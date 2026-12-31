@@ -1,11 +1,5 @@
-import {
-  HeadContent,
-  Outlet,
-  Scripts,
-  createRootRoute,
-} from '@tanstack/react-router';
+import { HeadContent, Scripts, createRootRoute } from '@tanstack/react-router';
 /// <reference types="vite/client" />
-import type { ReactNode } from 'react';
 
 import appCss from '../styles.css?url';
 
@@ -14,19 +8,7 @@ export const Route = createRootRoute({
     meta: [{ charSet: 'utf-8' }, { title: 'Tailwind luminance' }],
     links: [{ rel: 'stylesheet', href: appCss }],
   }),
-  component: RootComponent,
-});
-
-function RootComponent() {
-  return (
-    <RootDocument>
-      <Outlet />
-    </RootDocument>
-  );
-}
-
-function RootDocument({ children }: Readonly<{ children: ReactNode }>) {
-  return (
+  shellComponent: ({ children }) => (
     <html lang='en'>
       <head>
         <HeadContent />
@@ -36,5 +18,5 @@ function RootDocument({ children }: Readonly<{ children: ReactNode }>) {
         <Scripts />
       </body>
     </html>
-  );
-}
+  ),
+});

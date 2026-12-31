@@ -228,6 +228,9 @@ catalogs:
     '@vitest/ui':
       specifier: 5.1.2
       version: 5.1.2
+    cn:
+      specifier: ^0.5.2
+      version: 0.5.2
     glob:
       specifier: ^15.0.20
       version: 15.0.20
@@ -398,6 +401,9 @@ importers:
       '@tanstack/react-start':
         specifier: 'catalog:'
         version: 1.170.3(@types/react@19.3.4)(@voidzero-dev/vite-plus-core@8.4.5000(@types/node@26.6.12)(esbuild@0.28.2)(jiti@2.7.0)(tsx@4.23.18)(typescript@6.0.3))(esbuild@0.28.2)(react-dom@19.3.1(react@19.3.1))(react@19.3.1)(rolldown@1.6.0)(rollup@4.71.1)
+      cn:
+        specifier: 'catalog:'
+        version: 0.5.2
       react:
         specifier: 'catalog:'
         version: 19.3.1
@@ -2509,6 +2515,11 @@ packages:
 
   cmd-ts@0.15.0:
     resolution: {integrity: sha512-ASyAx+P6DNzNEZ6OYmvjjaLAQeI3L+4lm5rX2Jg8tondXdj06o9JTxi9mfC92KoVbrVFKhZ+j2TfBF8fcura6g==}
+
+  cn@0.5.2:
+    resolution: {integrity: sha512-wm10E6iuJ37rALOw3D+3cfaXXZSLNMh2uxpQn3dNICqfJM59yXqgbA9/9Iiz155j5kYNLdK6WreNdW3NQtx3OQ==}
+    engines: {node: '>=22'}
+    hasBin: true
 
   commander@9.5.0:
     resolution: {integrity: sha512-KRs7WVDKg86PWiuAqhDrAQnTXZKraVcCc6vFdL14qrZ/DcWwuRo7VoiYXalXO7S5GKpqYiVEwCbgFDfxNHKJBQ==}
@@ -5039,6 +5050,8 @@ snapshots:
       strip-ansi: 7.2.0
     transitivePeerDependencies:
       - supports-color
+
+  cn@0.5.2: {}
 
   commander@9.5.0: {}
 

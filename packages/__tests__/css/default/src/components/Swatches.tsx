@@ -1,3 +1,5 @@
+import { cn } from 'cn';
+
 const SWATCHES = [
   { value: '0', className: 'bg-brand---0' },
   { value: '50', className: 'bg-brand---50' },
@@ -9,16 +11,18 @@ const SWATCHES = [
 
 export function Swatches() {
   return (
-    <ul>
-      {SWATCHES.map(swatch => (
-        <li
-          key={swatch.value}
-          data-testid={`swatch-${swatch.value}`}
-          className={swatch.className}
-        >
-          {swatch.className}
-        </li>
-      ))}
+    <ul className='flex flex-col space-y-1'>
+      {SWATCHES.map((swatch, index) => {
+        return (
+          <li
+            key={swatch.value}
+            data-testid={`swatch-${swatch.value}`}
+            className={cn(swatch.className, index < 3 && 'text-white')}
+          >
+            {swatch.className}
+          </li>
+        );
+      })}
     </ul>
   );
 }
