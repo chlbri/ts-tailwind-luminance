@@ -11,6 +11,10 @@ is the original color.
 The delimiter is a single uppercase `L`. Lowercase `l` is not recognized, which
 avoids collisions with color names such as `blue` or `emerald`.
 
+> **Breaking change from `0.1.0`:** the `---` delimiter used in `0.1.0` was replaced
+> by `L`. Classes such as `bg-red-500---45` are no longer supported; migrate them to
+> `bg-red-500L45`.
+
 <br/>
 
 ## Installation
@@ -274,8 +278,8 @@ above.
 
 ## Migration from `---`
 
-The legacy triple-hyphen delimiter has been replaced by a single uppercase `L`. No
-other part of the syntax changes:
+**This is a breaking change from `0.1.0`.** The legacy triple-hyphen delimiter has
+been replaced by a single uppercase `L`. No other part of the syntax changes:
 
 | Before                   | After                  |
 | ------------------------ | ---------------------- |
