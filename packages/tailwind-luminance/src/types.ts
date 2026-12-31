@@ -27,12 +27,11 @@ export type ColorSpace =
   | 'oklch';
 
 /**
- * Parsed result of a `<color>---<luminance>` value suffix.
+ * Parsed result of a `<color>L<luminance>` value suffix.
  */
 export type LuminanceSuffix = {
   /**
-   * Base color name or arbitrary CSS color without the `---<luminance>`
-   * suffix.
+   * Base color name or arbitrary CSS color without the `L<luminance>` suffix.
    */
   color: string;
 

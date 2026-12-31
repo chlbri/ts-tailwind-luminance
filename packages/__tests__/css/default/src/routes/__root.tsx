@@ -14,7 +14,7 @@ export const Route = createRootRoute({
         <HeadContent />
       </head>
       <body>
-        <main>{children}</main>
+        <main className='p-4'>{children}</main>
         <Scripts />
       </body>
     </html>

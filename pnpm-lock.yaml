@@ -244,8 +244,8 @@ catalogs:
       specifier: ^31.3.0
       version: 31.3.0
     nitro:
-      specifier: ^3.0.26122300
-      version: 3.0.26122300
+      specifier: ^3.0.26123000
+      version: 3.0.26123000
     onchange:
       specifier: ^7.1.0
       version: 7.1.0
@@ -376,7 +376,7 @@ importers:
         version: 6.4.0(@voidzero-dev/vite-plus-core@8.4.5000(@types/node@26.6.12)(esbuild@0.28.2)(jiti@2.7.0)(tsx@4.23.18)(typescript@6.0.3))
       nitro:
         specifier: 'catalog:'
-        version: 3.0.26122300
+        version: 3.0.26123000
       tailwindcss:
         specifier: 'catalog:'
         version: 4.3.5
@@ -2991,8 +2991,8 @@ packages:
     cpu: [x64, arm64]
     os: [win32]
 
-  nitro@3.0.26122300:
-    resolution: {integrity: sha512-VSoemesx9g+tH+/HjroMywLaBc8XEBoQf3GKKf4r/ihlxM2OfBnIhVXl9Yj3LpTj2qvgufd3DLDB/OOEJ2oavQ==}
+  nitro@3.0.26123000:
+    resolution: {integrity: sha512-1Y83TpkCleMoT+ol9HLqJizjnjcdW6Ppa9ijjEOzle/hN2SRrbM6fT/fOiFKur5RbDbj47N4EqHKBUyyRLP7Wg==}
     engines: {node: '>=22.22.0'}
     hasBin: true
 
@@ -5458,7 +5458,7 @@ snapshots:
   napi-windows-process-start-time@0.1.0:
     optional: true
 
-  nitro@3.0.26122300:
+  nitro@3.0.26123000:
     dependencies:
       crossws: 0.4.17(srvx@1.0.11)
       env-runner: 0.3.15

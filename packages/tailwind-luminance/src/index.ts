@@ -63,15 +63,16 @@ type LuminancePlugin = {
 /**
  * Tailwind CSS plugin that adds luminance modifiers to color utilities.
  *
- * The syntax is `<utility>-<color>---<luminance>` with an optional `/<opacity>`
- * modifier, for example `bg-red-500---45/50`, `text-brand---150` or
- * `bg-[var(--brand)---45]/50`.
+ * The syntax is `<utility>-<color>L<luminance>` with an optional `/<opacity>`
+ * modifier, for example `bg-red-500L45/50`, `text-brandL150` or
+ * `bg-[var(--brand)L45]/50`. The delimiter is a single uppercase `L`; lowercase
+ * `l` is not recognized.
  *
- * CSS variable shorthand guidance: `bg-(--brand---45)/50` is handled by
- * Tailwind core for a precomputed `--brand---45` variable, not by this plugin.
- * Use `bg-[var(--brand)---45]/50` when the plugin must compute the luminance
- * from `var(--brand)`. The form `bg-(--brand)---45/50` is invalid and is not
- * parsed by Tailwind.
+ * CSS variable guidance: `bg-(--brandL45)/50` is handled by Tailwind core for a
+ * precomputed `--brandL45` variable, not by this plugin. Use
+ * `bg-[var(--brand)L45]/50` when the plugin must compute the luminance from
+ * `var(--brand)`. The form `bg-(--brand)L45/50` is not valid luminance syntax
+ * and is rejected.
  *
  * Accepts options of type interface {@linkcode LuminanceOptions} and validates
  * them before registering utilities.
@@ -85,15 +86,23 @@ const luminancePlugin: LuminancePlugin = plugin.withOptions<LuminanceOptions>(
     /**
      * Registers luminance utilities for every supported color property.
      *
-     * Each utility handles the `---<luminance>` suffix parsed from the utility
-     * value. Named bases are validated against the flattened theme colors by
-     * the `__BARE_VALUE__` hook before the handler runs; arbitrary values may
-     * supply any CSS color except a raw custom property starting with `--`,
-     * which is rejected to avoid hijacking `bg-[--brand---45]/50`.
+     * Each utility handles the `L<luminance>` suffix parsed from the utility
+     * value. Exact theme colors win because `matchUtilities` resolves exact
+     * `values` before the `__BARE_VALUE__` hook. Named bases are validated
+     * against the flattened theme colors by the `__BARE_VALUE__` hook before the
+     * handler runs; it returns the raw value so Tailwind reaches the handler for
+     * valid `L` syntax while rejecting unknown bases and typos such as
+     * `bg-red-500LL45`.
+     *
+     * Arbitrary values may supply any CSS color except a raw custom property
+     * starting with `--`, which is rejected to avoid hijacking
+     * `bg-[--brandL45]/50`, and except a base starting with `(`, which guards a
+     * parenthesized shorthand such as `bg-(--brand)L45/50`.
      *
      * An optional opacity modifier is normalized with
      * `normalizeOpacityModifier` and applied with `applyOpacity`. An invalid
      * opacity modifier returns an empty object so the utility is not emitted.
+     * The handler always returns `{}` (never `undefined`) when not applicable.
      *
      * @param api - Tailwind plugin API of type interface {@linkcode PluginAPI}.
      *
@@ -128,7 +137,9 @@ const luminancePlugin: LuminancePlugin = plugin.withOptions<LuminanceOptions>(
 
               const base =
                 colors[parsed.color] ??
-                (parsed.color.startsWith('--') ? null : parsed.color);
+                (parsed.color.startsWith('--') || parsed.color.startsWith('(')
+                  ? null
+                  : parsed.color);
 
               if (!base) return {};
 

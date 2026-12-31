@@ -19,18 +19,19 @@ export const DEFAULT_RANGE: LuminanceRange = 200;
 export const DEFAULT_SPACE: ColorSpace = 'oklab';
 
 /**
- * Pattern matching the primary `<color>---<luminance>` value syntax.
+ * Pattern matching the primary `<color>L<luminance>` value syntax.
  *
- * The delimiter is exactly three hyphens. The base color must contain at least
- * one character and must not end with a hyphen, so malformed values such as
- * `brand----45` are rejected instead of being split as `brand-` plus `---45`.
- * Luminance accepts integers (`45`), decimals (`25.5`) and leading-dot decimals
- * (`.5`).
+ * The delimiter is a single uppercase `L`. Lowercase `l` is not a delimiter,
+ * which avoids collisions with color names such as `blue` or `emerald`. The
+ * base color must contain at least one character and must not end with `L`, so
+ * malformed values such as `brandLL45` are rejected instead of being split as
+ * `brandL` plus `L45`. Luminance accepts integers (`45`), decimals (`25.5`) and
+ * leading-dot decimals (`.5`).
  *
  * @example
- *   `bg-brand---45`, `bg-red-500---25.5`, `bg-[var(--brand)---45]`
+ *   `bg-brandL45`, `bg-red-500L25.5`, `bg-[var(--brand)L45]`
  */
-export const LUMINANCE_SUFFIX = /^(.*[^-])---(\d+(?:\.\d+)?|\.\d+)$/;
+export const LUMINANCE_SUFFIX = /^(.*[^L])L(\d+(?:\.\d+)?|\.\d+)$/;
 
 /**
  * Pattern matching a bare finite number such as `25`, `25.5` or `.5`.
@@ -61,25 +62,28 @@ export function normalizeSpace(space?: unknown): ColorSpace {
 }
 
 /**
- * Extracts a luminance value from a `<color>---<luminance>` value suffix.
+ * Extracts a luminance value from a `<color>L<luminance>` value suffix.
  *
  * Returns `null` when `value` is missing or does not match the suffix syntax.
  * The returned base color is neither trimmed nor validated, and the luminance
  * range is not checked here; use `buildLuminanceColor` for range validation.
- * Malformed forms such as `brand--45`, `brand----45`, `brand---.`,
- * `brand---.5.5`, `brand---`, `brand---45%`, `brand---45-extra` and negative
- * values return `null`.
+ * Because the pattern is greedy, the last `L<number>` wins: `brandL4L5` parses
+ * as color `brandL4` with luminance `5`.
  *
- * @param value - Tailwind utility value to inspect, such as `brand---45` or
- *   `var(--brand)---45`.
+ * Malformed forms such as `brandLL45`, `brandl45`, `L45`, `brandL`,
+ * `brandL.`, `brandL.5.5`, `brandL45%`, `brandL45-extra`, `brandL-45` and
+ * negative values return `null`.
+ *
+ * @param value - Tailwind utility value to inspect, such as `brandL45` or
+ *   `var(--brand)L45`.
  * @returns An object of type {@linkcode LuminanceSuffix} with the base color and
  *   numeric luminance, or `null`.
  *
  * @example
  *   ```ts
- *   parseLuminanceSuffix('red-500---25.5'); // { color: 'red-500', luminance: 25.5 }
- *   parseLuminanceSuffix('var(--brand)---.5'); // { color: 'var(--brand)', luminance: 0.5 }
- *   parseLuminanceSuffix('red-500--45'); // null
+ *   parseLuminanceSuffix('red-500L25.5'); // { color: 'red-500', luminance: 25.5 }
+ *   parseLuminanceSuffix('var(--brand)L.5'); // { color: 'var(--brand)', luminance: 0.5 }
+ *   parseLuminanceSuffix('red-500LL45'); // null
  *   ```;
  */
 export function parseLuminanceSuffix(

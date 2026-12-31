@@ -21,7 +21,7 @@ describe('#01 => rendered swatches', () => {
     expect(screen.getAllByRole('listitem')).toHaveLength(6));
 
   test('#02 => keeps the primary syntax class', () =>
-    expect(screen.getByTestId('swatch-25')).toHaveClass('bg-brand---25'));
+    expect(screen.getByTestId('swatch-25')).toHaveClass('bg-brandL25'));
 });
 
 describe('#02 => 0-100 scale option', () => {
@@ -38,28 +38,35 @@ describe('#02 => 0-100 scale option', () => {
     getDeclaration(output, candidate, 'background-color');
 
   test('#01 => renders black at 0', () =>
-    expect(background('bg-brand---0')).toBe('black'));
+    expect(background('bg-brandL0')).toBe('black'));
 
   test('#02 => mixes black at 25', () =>
-    expect(background('bg-brand---25')).toBe(
+    expect(background('bg-brandL25')).toBe(
       'color-mix(in oklab, #123456 50%, black)',
     ));
 
   test('#03 => keeps the base color at 50', () =>
-    expect(background('bg-brand---50')).toBe('#123456'));
+    expect(background('bg-brandL50')).toBe('#123456'));
 
   test('#04 => mixes white at 75', () =>
-    expect(background('bg-brand---75')).toBe(
+    expect(background('bg-brandL75')).toBe(
       'color-mix(in oklab, #123456 50%, white)',
     ));
 
   test('#05 => renders white at 100', () =>
-    expect(background('bg-brand---100')).toBe('white'));
+    expect(background('bg-brandL100')).toBe('white'));
 
   test('#06 => nests an opacity mix at 75', () =>
-    expect(background('bg-brand---75/50')).toBe(
+    expect(background('bg-brandL75/50')).toBe(
       'color-mix(in oklab, color-mix(in oklab, #123456 50%, white) 50%, transparent)',
     ));
+
+  test('#07 => does not emit a double-delimiter luminance candidate', async () => {
+    const negative = await buildScenario(cssPath, ['bg-brandLL45']);
+    expect(
+      getDeclaration(negative, 'bg-brandLL45', 'background-color'),
+    ).toBeUndefined();
+  });
 });
 
 describe('#03 => vite config wiring', () => {

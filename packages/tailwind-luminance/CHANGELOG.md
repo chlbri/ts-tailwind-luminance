@@ -3,6 +3,27 @@
 <details>
 <summary>
 
+## **[0.2.0] - 31/12/2026** => _01:25_
+
+</summary>
+
+- **Breaking:** replace the `---<luminance>` delimiter with a single uppercase
+  `L<luminance>` (for example `bg-red-500L45/50`)
+- Reject malformed bases such as `brandLL45`, the missing-base form `L45` and
+  lowercase `l`
+- Reject parenthesized arbitrary bases such as `bg-(--brand)L45/50` in addition to
+  raw custom properties
+- Update documentation, examples, tests and CSS scenarios to the `L` syntax
+- Add a migration table for the legacy `---` syntax in README
+- <u>Test coverage **_100%_**</u>
+
+</details>
+
+<br/>
+
+<details>
+<summary>
+
 ## **[0.1.0] - 30/12/2026** => _09:54_
 
 </summary>

@@ -1,12 +1,15 @@
 # @bemedev/tailwind-luminance
 
 A Tailwind CSS v4 plugin to adjust the luminance of any color with the
-`bg-red-500---45/50` syntax, where `45` is the luminance and `/50` is an optional
+`bg-red-500L45/50` syntax, where `L45` is the luminance and `/50` is an optional
 opacity.
 
 Set a color's luminance from `0` (totally black) to `200` (totally white), where
 `100` is the original color. An optional `0-100` scale is also available where `50`
 is the original color.
+
+The delimiter is a single uppercase `L`. Lowercase `l` is not recognized, which
+avoids collisions with color names such as `blue` or `emerald`.
 
 <br/>
 
@@ -31,40 +34,40 @@ Register the plugin in your Tailwind CSS entry file:
 
 ## Usage
 
-Append `---<luminance>` to any supported color utility, with an optional `/<opacity>`
+Append `L<luminance>` to any supported color utility, with an optional `/<opacity>`
 modifier:
 
 ```html
-<div class="bg-red-500---0">black</div>
-<div class="bg-red-500---45">darker red-500</div>
-<div class="bg-red-500---100">red-500</div>
-<div class="bg-red-500---150">lighter red-500</div>
-<div class="bg-red-500---200">white</div>
-<div class="bg-red-500---45/50">darker red-500 at 50% opacity</div>
-<div class="text-brand---150/50">lighter brand text at 50% opacity</div>
+<div class="bg-red-500L0">black</div>
+<div class="bg-red-500L45">darker red-500</div>
+<div class="bg-red-500L100">red-500</div>
+<div class="bg-red-500L150">lighter red-500</div>
+<div class="bg-red-500L200">white</div>
+<div class="bg-red-500L45/50">darker red-500 at 50% opacity</div>
+<div class="text-brandL150/50">lighter brand text at 50% opacity</div>
 ```
 
 ### Supported utilities
 
-| Utility prefix | CSS property            | Example                    |
-| -------------- | ----------------------- | -------------------------- |
-| `bg`           | `background-color`      | `bg-red-500---150`         |
-| `text`         | `color`                 | `text-brand---50`          |
-| `border`       | `border-color`          | `border-red-500---25`      |
-| `outline`      | `outline-color`         | `outline-red-500---175`    |
-| `fill`         | `fill`                  | `fill-red-500---75`        |
-| `stroke`       | `stroke`                | `stroke-red-500---125`     |
-| `caret`        | `caret-color`           | `caret-red-500---150`      |
-| `accent`       | `accent-color`          | `accent-red-500---150`     |
-| `decoration`   | `text-decoration-color` | `decoration-red-500---150` |
+| Utility prefix | CSS property            | Example                  |
+| -------------- | ----------------------- | ------------------------ |
+| `bg`           | `background-color`      | `bg-red-500L150`         |
+| `text`         | `color`                 | `text-brandL50`          |
+| `border`       | `border-color`          | `border-red-500L25`      |
+| `outline`      | `outline-color`         | `outline-red-500L175`    |
+| `fill`         | `fill`                  | `fill-red-500L75`        |
+| `stroke`       | `stroke`                | `stroke-red-500L125`     |
+| `caret`        | `caret-color`           | `caret-red-500L150`      |
+| `accent`       | `accent-color`          | `accent-red-500L150`     |
+| `decoration`   | `text-decoration-color` | `decoration-red-500L150` |
 
 ### Decimals
 
 Decimal luminance values are supported, including leading-dot decimals:
 
 ```html
-<div class="bg-red-500---25.5/50"></div>
-<div class="bg-red-500---.5/50"></div>
+<div class="bg-red-500L25.5/50"></div>
+<div class="bg-red-500L.5/50"></div>
 ```
 
 `.5` means `0.5`. On the optional `range: 100` scale it becomes an internal luminance
@@ -100,29 +103,29 @@ Standard Tailwind opacity utilities remain unchanged:
 
 ### Arbitrary CSS colors
 
-The color can be an arbitrary CSS value. The `---<luminance>` suffix goes inside the
+The color can be an arbitrary CSS value. The `L<luminance>` suffix goes inside the
 square brackets:
 
 ```html
-<div class="bg-[#ff0000---150]/50"></div>
-<div class="bg-[rgb(255_0_0)---25]/50"></div>
-<div class="bg-[var(--brand)---45]/50"></div>
+<div class="bg-[#ff0000L150]/50"></div>
+<div class="bg-[rgb(255_0_0)L25]/50"></div>
+<div class="bg-[var(--brand)L45]/50"></div>
 ```
 
 ### CSS variable guidance
 
-| Class                       | Behavior                                                                                                           |
-| --------------------------- | ------------------------------------------------------------------------------------------------------------------ |
-| `bg-(--brand)---45/50`      | Invalid candidate: Tailwind rejects a suffix after `bg-(...)`, so the plugin is never called.                      |
-| `bg-(--brand---45)/50`      | Normal Tailwind variable utility for a precomputed `--brand---45` variable. The plugin does not compute luminance. |
-| `bg-[var(--brand)---45]/50` | Auto-computed luminance `45` on `var(--brand)` plus `50%` opacity.                                                 |
+| Class                     | Behavior                                                                                                         |
+| ------------------------- | ---------------------------------------------------------------------------------------------------------------- |
+| `bg-(--brand)L45/50`      | Invalid for luminance: the parenthesized shorthand (`(--brand)`) is not a valid CSS color and is rejected.       |
+| `bg-(--brandL45)/50`      | Normal Tailwind variable utility for a precomputed `--brandL45` variable. The plugin does not compute luminance. |
+| `bg-[var(--brand)L45]/50` | Auto-computed luminance `45` on `var(--brand)` plus `50%` opacity.                                               |
 
-- If `--brand---45` is precomputed by you (for example with a `color-mix()` value),
-  `bg-(--brand---45)/50` is valid. You must define `--brand---45`, and Tailwind
-  handles the `/50` opacity normally.
+- If `--brandL45` is precomputed by you (for example with a `color-mix()` value),
+  `bg-(--brandL45)/50` is valid. You must define `--brandL45`, and Tailwind handles
+  the `/50` opacity normally.
 - If the plugin must compute luminance on `var(--brand)`, use
-  `bg-[var(--brand)---45]/50`. The parentheses shorthand cannot be used because
-  `bg-(--brand)---45/50` is not parsed.
+  `bg-[var(--brand)L45]/50`. The parentheses shorthand cannot be used because
+  `bg-(--brand)L45/50` is not a valid luminance form.
 - `/5` means `5%` opacity; both valid forms follow the same rule.
 
 <br/>
@@ -159,11 +162,11 @@ lab, oklab, xyz, xyz-d50, xyz-d65, hsl, hwb, lch, oklch
 ```
 
 ```html
-<div class="bg-red-500---0">black</div>
-<div class="bg-red-500---25">darker red-500</div>
-<div class="bg-red-500---50">red-500</div>
-<div class="bg-red-500---75">lighter red-500</div>
-<div class="bg-red-500---100">white</div>
+<div class="bg-red-500L0">black</div>
+<div class="bg-red-500L25">darker red-500</div>
+<div class="bg-red-500L50">red-500</div>
+<div class="bg-red-500L75">lighter red-500</div>
+<div class="bg-red-500L100">white</div>
 ```
 
 ### `space`
@@ -194,17 +197,20 @@ error during the build. Omitted options use their defaults.
 
 ## Caveats
 
-- `---` is deliberate. `----45` and `--45` are not valid luminance syntax; use
-  exactly three hyphens.
+- The delimiter is a single uppercase `L`; lowercase `l` is not recognized.
+- `LL45`, `L45` (no base) and a base ending in `L` are not valid luminance syntax.
+- The last `L<number>` in a value wins as the delimiter (for example `brandL4L5`
+  parses as color `brandL4` with luminance `5`).
 - Named bases are validated against theme colors. Unknown named bases such as
-  `bg-unknown---45` are ignored.
-- Arbitrary `bg-[--name---45]` is rejected by the plugin to avoid custom-property
-  collisions. Use `bg-[var(--name)---45]` to compute luminance from a variable.
-- Arbitrary values may emit a raw core declaration before the plugin's valid
+  `bg-unknownL45` are ignored.
+- Arbitrary `bg-[--nameL45]` and parenthesized `bg-(--name)L45` are rejected by the
+  plugin to avoid custom-property collisions. Use `bg-[var(--name)L45]` to compute
+  luminance from a variable.
+- Exact theme colors win over luminance parsing. A theme color literally named
+  `specialL45` resolves as a normal theme color.
+- Arbitrary hex values may emit a raw core declaration before the plugin's valid
   declaration; the plugin wins by cascade.
 - Dynamic values do not appear in IntelliSense suggestions.
-- Exact theme colors win over luminance parsing. A theme color literally named
-  `special---45` resolves as a normal theme color.
 - `.5` means `0.5`; on `range: 100` it becomes an internal luminance of `1`.
 - Opacity uses `oklab`; luminance uses the configured `space`.
 
@@ -222,7 +228,7 @@ cases:
 | `normalizeLuminance`       | function | Converts a scale value to the internal `0-200` luminance scale.          |
 | `normalizeRange`           | function | Normalizes the configured range option.                                  |
 | `normalizeSpace`           | function | Normalizes the configured color interpolation space option.              |
-| `parseLuminanceSuffix`     | function | Parses a `<color>---<luminance>` value suffix.                           |
+| `parseLuminanceSuffix`     | function | Parses a `<color>L<luminance>` value suffix.                             |
 | `normalizeOpacityModifier` | function | Normalizes an opacity modifier into a CSS percentage.                    |
 | `applyOpacity`             | function | Applies an opacity percentage to a color with an `oklab` `color-mix()`.  |
 | `validateOptions`          | function | Validates runtime plugin options before they are used.                   |
@@ -231,7 +237,7 @@ cases:
 | `ColorSpace`               | type     | Supported CSS `color-mix()` interpolation spaces.                        |
 | `LuminanceOptions`         | type     | Options accepted by the luminance plugin.                                |
 | `LuminanceRange`           | type     | Supported luminance scales (`100` or `200`).                             |
-| `LuminanceSuffix`          | type     | Parsed `<color>---<luminance>` suffix result.                            |
+| `LuminanceSuffix`          | type     | Parsed `<color>L<luminance>` suffix result.                              |
 | `LuminanceUtility`         | type     | Utility prefixes supported by the plugin.                                |
 
 <br/>
@@ -255,7 +261,7 @@ With an opacity modifier the result is wrapped in an `oklab` mix:
 color-mix(in oklab, <luminance-color> <opacity>, transparent)
 ```
 
-For example `bg-brand---150/50` emits:
+For example `bg-brandL150/50` emits:
 
 ```css
 color-mix(in oklab, color-mix(in oklab, #123456 50%, white) 50%, transparent)
@@ -263,6 +269,20 @@ color-mix(in oklab, color-mix(in oklab, #123456 50%, white) 50%, transparent)
 
 On the optional `0-100` scale, values are multiplied by two before applying the table
 above.
+
+<br/>
+
+## Migration from `---`
+
+The legacy triple-hyphen delimiter has been replaced by a single uppercase `L`. No
+other part of the syntax changes:
+
+| Before                   | After                  |
+| ------------------------ | ---------------------- |
+| `bg-red-500---45`        | `bg-red-500L45`        |
+| `bg-red-500---45/50`     | `bg-red-500L45/50`     |
+| `bg-[var(--brand)---45]` | `bg-[var(--brand)L45]` |
+| `bg-(--brand---45)/50`   | `bg-(--brandL45)/50`   |
 
 <br/>
 
